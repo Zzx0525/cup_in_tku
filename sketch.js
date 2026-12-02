@@ -5,7 +5,189 @@
 // =====================================================
 
 // 讀取外部 scheduleData.js 的資料
-const ALL_DATA = window.SCHEDULE_DATA || [];
+const BASE_DATA = window.SCHEDULE_DATA || [];
+const ALL_DATA = [];
+let liveWarnings = [];
+
+// =====================================================
+// 臨時異動引擎：把 liveUpdates.js 的異動套用到原始賽程
+// =====================================================
+
+function minutesToTime(min) {
+  const h = Math.floor(min / 60);
+  const m = ((min % 60) + 60) % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+function matchesTarget(m, u) {
+  if (u.sport && m.sport !== u.sport) return false;
+  if (u.date && m.date !== u.date) return false;
+  if (u.venue && m.venue !== u.venue) return false;
+  if (u.time && m.time !== u.time) return false;
+  if (u.stage && !String(m.stage).includes(u.stage)) return false;
+  if (u.team && !(String(m.teamA).includes(u.team) || String(m.teamB).includes(u.team))) return false;
+  return true;
+}
+
+function computeLiveData(updates) {
+  liveWarnings = [];
+
+  const data = BASE_DATA.map((m) => ({ ...m }));
+
+  (Array.isArray(updates) ? updates : []).forEach((u, idx) => {
+    const label = `第 ${idx + 1} 筆異動（${u && u.action ? u.action : "沒有 action"}）`;
+
+    if (!u || !u.action) {
+      liveWarnings.push(`${label}：缺少 action`);
+      return;
+    }
+
+    // ---------- 新增加賽 ----------
+    if (u.action === "add") {
+      const missing = ["sport", "date", "time", "venue", "teamA"].filter((k) => !u[k]);
+
+      if (missing.length) {
+        liveWarnings.push(`${label}：加賽缺少欄位 ${missing.join("、")}`);
+        return;
+      }
+
+      data.push({
+        duration: 50,
+        type: "prelim",
+        stage: "加賽",
+        teamB: "",
+        location:
+          u.location ||
+          (typeof resolveLocation === "function" ? resolveLocation(u.sport, u.date) : ""),
+        ...u,
+        status: "added",
+        note: u.note || ""
+      });
+      return;
+    }
+
+    if (!["delay", "cancel", "edit"].includes(u.action)) {
+      liveWarnings.push(`${label}：不認得的 action（只能是 delay / cancel / edit / add）`);
+      return;
+    }
+
+    if (u.action === "delay" && typeof u.minutes !== "number") {
+      liveWarnings.push(`${label}：minutes 必須是數字（例如 20 或 -10）`);
+      return;
+    }
+
+    if (u.action === "edit" && (!u.set || typeof u.set !== "object")) {
+      liveWarnings.push(`${label}：edit 需要 set: { ... }`);
+      return;
+    }
+
+    let hit = 0;
+
+    data.forEach((m) => {
+      if (!matchesTarget(m, u)) return;
+
+      if (u.action === "delay") {
+        const t = timeToMinutes(m.time);
+
+        if (u.from && t < timeToMinutes(u.from)) return;
+        if (u.to && t > timeToMinutes(u.to)) return;
+        if (m.status === "cancelled") return;
+
+        hit++;
+        m.origTime = m.origTime || m.time;
+        m.time = minutesToTime(t + u.minutes);
+        if (m.status !== "added") m.status = "delayed";
+        if (u.note) m.note = u.note;
+        return;
+      }
+
+      if (u.action === "cancel") {
+        hit++;
+        m.status = "cancelled";
+        if (u.note) m.note = u.note;
+        return;
+      }
+
+      if (u.action === "edit") {
+        hit++;
+
+        if (u.set.time && u.set.time !== m.time) {
+          m.origTime = m.origTime || m.time;
+        }
+
+        const onlyTime = Object.keys(u.set).every((k) => k === "time");
+
+        Object.assign(m, u.set);
+
+        if (m.status !== "added") m.status = onlyTime ? "delayed" : "changed";
+        if (u.note) m.note = u.note;
+      }
+    });
+
+    if (hit === 0) {
+      liveWarnings.push(`${label}：找不到符合的比賽（請檢查球類、日期、時間、場地是否與原賽程完全一致）`);
+    }
+  });
+
+  data.forEach((m) => {
+    if (m.origTime) {
+      m.shiftMinutes = timeToMinutes(m.time) - timeToMinutes(m.origTime);
+    }
+  });
+
+  if (liveWarnings.length) {
+    console.warn("[liveUpdates] 有異動沒有套用成功：\n" + liveWarnings.join("\n"));
+  }
+
+  return data;
+}
+
+function rebuildAllData() {
+  const data = computeLiveData(window.LIVE_UPDATES);
+  ALL_DATA.length = 0;
+  data.forEach((m) => ALL_DATA.push(m));
+}
+
+rebuildAllData();
+
+// 異動標籤／說明
+function statusBadgeHtml(match) {
+  const orig = match.origTime ? `・原 ${escapeHtml(match.origTime)}` : "";
+
+  switch (match.status) {
+    case "delayed": {
+      const n = Number(match.shiftMinutes) || 0;
+      const text = n >= 0 ? `延後 ${n} 分` : `提前 ${Math.abs(n)} 分`;
+      return `<span class="live-badge delayed">${text}${orig}</span>`;
+    }
+    case "changed":
+      return `<span class="live-badge changed">賽程異動${orig}</span>`;
+    case "cancelled":
+      return `<span class="live-badge cancelled">已取消</span>`;
+    case "added":
+      return `<span class="live-badge added">加賽</span>`;
+    default:
+      return "";
+  }
+}
+
+function statusNoteHtml(match) {
+  return match.note
+    ? `<div class="live-note">📢 ${escapeHtml(match.note)}</div>`
+    : "";
+}
+
+function statusText(match) {
+  const map = { delayed: "延後／時間調整", changed: "賽程異動", cancelled: "已取消", added: "加賽" };
+  if (!match.status || !map[match.status]) return "";
+
+  return (
+    ` ｜ 狀態：${map[match.status]}` +
+    (match.origTime ? `（原 ${match.origTime}）` : "") +
+    (match.note ? ` ｜ 說明：${match.note}` : "")
+  );
+}
+
 
 const SPORT_LOCATION_SUMMARY = {
   籃球: "場地：淡江大學紹謨體育館7樓（預賽 12/5｜複賽/決賽 12/6）",
@@ -901,7 +1083,7 @@ function renderVerticalTimeline() {
         const type = match.type || "prelim";
 
         card.type = "button";
-        card.className = `vertical-match-card ${type}`;
+        card.className = `vertical-match-card ${type}${match.status === "cancelled" ? " cancelled" : ""}`;
 
         if (state.selectedMatch === match) {
           card.classList.add("selected");
@@ -911,6 +1093,7 @@ function renderVerticalTimeline() {
 
         card.innerHTML = `
           <div class="vertical-match-top">
+            ${statusBadgeHtml(match)}
             <span class="vertical-match-stage">
               ${escapeHtml(match.stage)}
             </span>
@@ -924,6 +1107,7 @@ function renderVerticalTimeline() {
           <div class="vertical-match-teams">
             ${escapeHtml(formatFullTitle(match))}
           </div>
+          ${statusNoteHtml(match)}
 
           <div class="vertical-match-info">
             <span class="vertical-match-tag">
@@ -986,7 +1170,8 @@ function setSelectedMatch(match) {
       `球類：${selected.sport} ｜ ` +
       `階段：${selected.stage} ｜ ` +
       `時間：${selected.time} ｜ ` +
-      `場區：${selected.venue}`;
+      `場區：${selected.venue}` +
+      statusText(selected);
   }
 
   if (detailTitle) {
@@ -1036,7 +1221,7 @@ function renderScheduleList() {
 
     const row = document.createElement("div");
 
-    row.className = `match-row ${match.type || "prelim"}`;
+    row.className = `match-row ${match.type || "prelim"}${match.status === "cancelled" ? " cancelled" : ""}`;
 
     if (state.selectedMatch === match) {
       row.classList.add("selected");
@@ -1061,11 +1246,13 @@ function renderScheduleList() {
       <span class="badge-date">
         ${escapeHtml(match.stage)}
       </span>
+
+      ${statusBadgeHtml(match)}
     `;
 
     const teams = document.createElement("div");
     teams.className = "match-teams";
-    teams.textContent = formatFullTitle(match);
+    teams.innerHTML = escapeHtml(formatFullTitle(match)) + statusNoteHtml(match);
 
     row.appendChild(badges);
     row.appendChild(teams);
@@ -1130,12 +1317,14 @@ function buildNowCard(match, isLive) {
       <div class="now-card-icon ${sportInfo.cls}" title="${escapeHtml(match.sport)}" aria-hidden="true">${sportInfo.icon}</div>
       <div class="now-card-top">
         ${isLive ? `<span class="now-tag live">進行中</span>` : ""}
+        ${statusBadgeHtml(match)}
         <span class="now-tag sport ${sportInfo.cls}"><span class="now-sport-icon" aria-hidden="true">${sportInfo.icon}</span>${escapeHtml(match.sport)}</span>
         <span class="now-tag stage">${escapeHtml(match.stage)}</span>
         <span class="now-tag time">${escapeHtml(match.date)} ${escapeHtml(match.time)}${endTime ? `－${escapeHtml(endTime)}` : ""}</span>
       </div>
       <div class="now-teams">${escapeHtml(formatFullTitle(match))}</div>
       <div class="now-meta">${escapeHtml(match.venue)}｜${escapeHtml(match.location)}</div>
+      ${statusNoteHtml(match)}
     </div>
   `;
 }
@@ -1156,7 +1345,7 @@ function renderCurrentSchedule() {
 
   const timed = ALL_DATA
     .map((match) => ({ match, start: getMatchStart(match), end: getMatchEnd(match) }))
-    .filter((item) => item.start && item.end);
+    .filter((item) => item.start && item.end && item.match.status !== "cancelled");
 
   const sportOrder = ["籃球", "排球", "羽球"];
   const bySport = (a, b) =>
@@ -1214,4 +1403,135 @@ function renderCurrentSchedule() {
 window.addEventListener("DOMContentLoaded", () => {
   renderCurrentSchedule();
   setInterval(renderCurrentSchedule, NOW_REFRESH_MS);
+});
+
+
+// =====================================================
+// 置頂公告與異動摘要
+// =====================================================
+
+function renderLiveNotices() {
+  const box = document.getElementById("live-notice");
+  if (!box) return;
+
+  const notices = (window.LIVE_NOTICES || []).filter(Boolean);
+
+  const chipDefs = [
+    ["delayed", "延後／調整", "delayed"],
+    ["changed", "異動", "changed"],
+    ["cancelled", "取消", "cancelled"],
+    ["added", "加賽", "added"]
+  ];
+
+  const chips = chipDefs
+    .map(([status, text, cls]) => {
+      const n = ALL_DATA.filter((m) => m.status === status).length;
+      return n ? `<span class="live-badge ${cls}">${text} ${n} 場</span>` : "";
+    })
+    .join("");
+
+  const showCheck =
+    new URLSearchParams(window.location.search).has("check") && liveWarnings.length > 0;
+
+  if (!notices.length && !chips && !showCheck) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+
+  const updatedAt = window.LIVE_UPDATED_AT
+    ? `<span class="live-notice-time">更新於 ${escapeHtml(window.LIVE_UPDATED_AT)}</span>`
+    : "";
+
+  box.innerHTML = `
+    <div class="live-notice-head">📢 大會公告 ${updatedAt}</div>
+    ${notices.length ? `<ul class="live-notice-list">${notices.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>` : ""}
+    ${chips ? `<div class="live-notice-chips">${chips}<span class="live-notice-hint">賽程已依最新異動調整，卡片上有標示。</span></div>` : ""}
+    ${showCheck ? `<div class="live-warn"><strong>設定檢查（只有加 ?check 才看得到）：</strong><ul>${liveWarnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul></div>` : ""}
+  `;
+
+  box.hidden = false;
+}
+
+function refreshLiveView() {
+  rebuildAllData();
+
+  const prevStage = state.stage;
+  const prevVenue = state.venue;
+
+  populateDropdowns();
+
+  const stageSelect = document.getElementById("stage-select");
+  const venueSelect = document.getElementById("venue-select");
+
+  if (stageSelect && Array.from(stageSelect.options).some((o) => o.value === prevStage)) {
+    stageSelect.value = prevStage;
+    state.stage = prevStage;
+  } else {
+    state.stage = "ALL";
+  }
+
+  if (venueSelect && Array.from(venueSelect.options).some((o) => o.value === prevVenue)) {
+    venueSelect.value = prevVenue;
+    state.venue = prevVenue;
+  } else {
+    state.venue = "ALL";
+  }
+
+  state.selectedMatch = null;
+  setSelectedMatch(null);
+
+  updateDateButtons();
+  applyFilters();
+  renderCurrentSchedule();
+  renderLiveNotices();
+}
+
+// 每分鐘檢查 liveUpdates.js 是否有更新（觀眾不用重新整理）
+// 注意：直接用檔案開啟（file://）或讀取失敗時會自動略過，不影響網頁
+const LIVE_POLL_MS = 60 * 1000;
+let lastLiveConfigText = null;
+
+async function pollLiveUpdates() {
+  try {
+    const res = await fetch("liveUpdates.js?_=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+
+    const text = await res.text();
+    if (text === lastLiveConfigText) return;
+
+    const prev = {
+      updates: window.LIVE_UPDATES,
+      notices: window.LIVE_NOTICES,
+      updatedAt: window.LIVE_UPDATED_AT
+    };
+
+    window.LIVE_UPDATES = [];
+    window.LIVE_NOTICES = [];
+    window.LIVE_UPDATED_AT = "";
+
+    try {
+      new Function(text)();
+    } catch (err) {
+      // 設定檔寫錯時，保留原本內容，網頁不會壞掉
+      window.LIVE_UPDATES = prev.updates;
+      window.LIVE_NOTICES = prev.notices;
+      window.LIVE_UPDATED_AT = prev.updatedAt;
+      console.warn("[liveUpdates] 設定檔語法有誤，已沿用上一版：", err);
+      return;
+    }
+
+    const firstTime = lastLiveConfigText === null;
+    lastLiveConfigText = text;
+
+    refreshLiveView();
+  } catch (err) {
+    // 讀取失敗就略過
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderLiveNotices();
+  pollLiveUpdates();
+  setInterval(pollLiveUpdates, LIVE_POLL_MS);
 });

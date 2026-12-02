@@ -600,6 +600,29 @@
     }
 
 
+    /* ================= 臨時異動標示 ================= */
+    .live-notice {
+      margin-bottom: 18px; padding: 14px 18px; border-radius: 14px;
+      background: #fff8e6; border: 1px solid #f1d58a;
+    }
+    .live-notice[hidden] { display: none; }
+    .live-notice-head { font-size: 15px; font-weight: 800; color: #8a5a00; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-notice-time { font-size: 12px; font-weight: 600; color: #a3772a; }
+    .live-notice-list { margin: 8px 0 0; padding-left: 20px; color: #5c4300; font-size: 14px; line-height: 1.7; }
+    .live-notice-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .live-notice-hint { font-size: 12px; color: #a3772a; }
+    .live-warn { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fdecea; border: 1px solid #f3b5af; color: #8c1d18; font-size: 13px; }
+    .live-warn ul { margin: 6px 0 0; padding-left: 18px; }
+    .live-badge { display: inline-flex; align-items: center; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+    .live-badge.delayed { color: #8a4b00; background: #ffe3b8; }
+    .live-badge.changed { color: #5a2e91; background: #eadcfb; }
+    .live-badge.cancelled { color: #fff; background: #b8433d; }
+    .live-badge.added { color: #0f5c33; background: #cdeedb; }
+    .live-note { margin-top: 6px; padding: 6px 9px; border-radius: 7px; background: #fff6e0; color: #7a5200; font-size: 12px; font-weight: 600; line-height: 1.5; }
+    .vertical-match-card.cancelled, .match-row.cancelled { opacity: .62; }
+    .vertical-match-card.cancelled .vertical-match-teams,
+    .match-row.cancelled .match-teams { text-decoration: line-through; }
+
     /* ================= 目前賽程（不分球類，置頂） ================= */
     .now-panel { border-left: 5px solid #d93f3f; }
     .now-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -772,6 +795,9 @@
   <main class="container">
     <!-- ==================== 分頁一：賽程查詢 ==================== -->
     <div id="page-schedule" class="page-section active">
+      <!-- 大會公告（有公告或異動時才顯示） -->
+      <section class="live-notice" id="live-notice" hidden aria-live="polite"></section>
+
       <!-- 目前賽程（不分球類，置頂） -->
       <section class="panel-card now-panel" id="now-panel" aria-live="polite">
         <div class="panel-header">
@@ -953,6 +979,7 @@
   </main>
 
   <script src="scheduleData.js"></script>
+  <script src="liveUpdates.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>
