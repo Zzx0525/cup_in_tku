@@ -1,4 +1,3 @@
-
 // =====================================================
 // 全育盃賽程查詢系統
 // 直式時間軸版本：依時間排列，同時段賽事並列
@@ -66,8 +65,8 @@ function computeLiveData(updates) {
       return;
     }
 
-    if (!["delay", "cancel", "edit"].includes(u.action)) {
-      liveWarnings.push(`${label}：不認得的 action（只能是 delay / cancel / edit / add）`);
+    if (!["delay", "cancel", "edit", "result"].includes(u.action)) {
+      liveWarnings.push(`${label}：不認得的 action（只能是 delay / cancel / edit / result / add）`);
       return;
     }
 
@@ -78,6 +77,16 @@ function computeLiveData(updates) {
 
     if (u.action === "edit" && (!u.set || typeof u.set !== "object")) {
       liveWarnings.push(`${label}：edit 需要 set: { ... }`);
+      return;
+    }
+
+    if (
+      u.action === "result" &&
+      u.scoreA === undefined &&
+      u.scoreB === undefined &&
+      !u.winner
+    ) {
+      liveWarnings.push(`${label}：result 至少要填 scoreA、scoreB 或 winner 其中之一`);
       return;
     }
 
@@ -104,6 +113,35 @@ function computeLiveData(updates) {
       if (u.action === "cancel") {
         hit++;
         m.status = "cancelled";
+        if (u.note) m.note = u.note;
+        return;
+      }
+
+      if (u.action === "result") {
+        hit++;
+
+        let winner = "";
+        const w = u.winner === undefined ? "" : String(u.winner).trim();
+        const a = u.scoreA === undefined || u.scoreA === "" ? NaN : Number(u.scoreA);
+        const b = u.scoreB === undefined || u.scoreB === "" ? NaN : Number(u.scoreB);
+
+        if (w) {
+          if (w.toUpperCase() === "A") winner = "A";
+          else if (w.toUpperCase() === "B") winner = "B";
+          else if (String(m.teamA).includes(w)) winner = "A";
+          else if (m.teamB && String(m.teamB).includes(w)) winner = "B";
+          else liveWarnings.push(`${label}：winner「${w}」不是 A、B，也對不到這場的任何一隊`);
+        } else if (!isNaN(a) && !isNaN(b) && a !== b) {
+          winner = a > b ? "A" : "B";
+        }
+
+        m.result = {
+          scoreA: u.scoreA === undefined ? "" : u.scoreA,
+          scoreB: u.scoreB === undefined ? "" : u.scoreB,
+          winner,
+          detail: u.detail || ""
+        };
+
         if (u.note) m.note = u.note;
         return;
       }
@@ -151,7 +189,7 @@ function rebuildAllData() {
 rebuildAllData();
 
 // 異動標籤／說明
-function statusBadgeHtml(match) {
+function statusBaseBadgeHtml(match) {
   const orig = match.origTime ? `・原 ${escapeHtml(match.origTime)}` : "";
 
   switch (match.status) {
@@ -171,6 +209,39 @@ function statusBadgeHtml(match) {
   }
 }
 
+function statusBadgeHtml(match) {
+  return (
+    statusBaseBadgeHtml(match) +
+    (match.result ? `<span class="live-badge finished">已結束</span>` : "")
+  );
+}
+
+// 比分區塊：左邊 A 隊、右邊 B 隊（勝方粗體加「勝」，敗方變淡）
+function resultHtml(match) {
+  const r = match.result;
+  if (!r) return "";
+
+  const row = (side, team, score) => {
+    const cls = r.winner === side ? "win" : r.winner ? "lose" : "";
+
+    return `
+      <div class="result-row ${cls}">
+        <span class="result-team">${escapeHtml(team)}</span>
+        <span class="result-score">${escapeHtml(String(score))}</span>
+        <span class="result-mark">${r.winner === side ? "勝" : ""}</span>
+      </div>
+    `;
+  };
+
+  return `
+    <div class="result-box">
+      ${row("A", match.teamA, r.scoreA)}
+      ${match.teamB ? row("B", match.teamB, r.scoreB) : ""}
+      ${r.detail ? `<div class="result-detail">${escapeHtml(r.detail)}</div>` : ""}
+    </div>
+  `;
+}
+
 function statusNoteHtml(match) {
   return match.note
     ? `<div class="live-note">📢 ${escapeHtml(match.note)}</div>`
@@ -179,13 +250,27 @@ function statusNoteHtml(match) {
 
 function statusText(match) {
   const map = { delayed: "延後／時間調整", changed: "賽程異動", cancelled: "已取消", added: "加賽" };
-  if (!match.status || !map[match.status]) return "";
+  let text = "";
 
-  return (
-    ` ｜ 狀態：${map[match.status]}` +
-    (match.origTime ? `（原 ${match.origTime}）` : "") +
-    (match.note ? ` ｜ 說明：${match.note}` : "")
-  );
+  if (match.status && map[match.status]) {
+    text +=
+      ` ｜ 狀態：${map[match.status]}` +
+      (match.origTime ? `（原 ${match.origTime}）` : "");
+  }
+
+  if (match.result) {
+    const r = match.result;
+    const winnerName =
+      r.winner === "A" ? match.teamA : r.winner === "B" ? match.teamB : "";
+
+    text += ` ｜ 比分：${match.teamA} ${r.scoreA} : ${r.scoreB} ${match.teamB || ""}`;
+    if (winnerName) text += ` ｜ 勝方：${winnerName}`;
+    if (r.detail) text += ` ｜ ${r.detail}`;
+  }
+
+  if (match.note) text += ` ｜ 說明：${match.note}`;
+
+  return text;
 }
 
 
@@ -1104,9 +1189,11 @@ function renderVerticalTimeline() {
             </span>
           </div>
 
-          <div class="vertical-match-teams">
-            ${escapeHtml(formatFullTitle(match))}
-          </div>
+          ${
+            match.result
+              ? resultHtml(match)
+              : `<div class="vertical-match-teams">${escapeHtml(formatFullTitle(match))}</div>`
+          }
           ${statusNoteHtml(match)}
 
           <div class="vertical-match-info">
@@ -1252,7 +1339,9 @@ function renderScheduleList() {
 
     const teams = document.createElement("div");
     teams.className = "match-teams";
-    teams.innerHTML = escapeHtml(formatFullTitle(match)) + statusNoteHtml(match);
+    teams.innerHTML =
+      (match.result ? resultHtml(match) : escapeHtml(formatFullTitle(match))) +
+      statusNoteHtml(match);
 
     row.appendChild(badges);
     row.appendChild(teams);
@@ -1345,7 +1434,13 @@ function renderCurrentSchedule() {
 
   const timed = ALL_DATA
     .map((match) => ({ match, start: getMatchStart(match), end: getMatchEnd(match) }))
-    .filter((item) => item.start && item.end && item.match.status !== "cancelled");
+    .filter(
+      (item) =>
+        item.start &&
+        item.end &&
+        item.match.status !== "cancelled" &&
+        !item.match.result
+    );
 
   const sportOrder = ["籃球", "排球", "羽球"];
   const bySport = (a, b) =>
