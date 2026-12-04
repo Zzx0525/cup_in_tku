@@ -600,6 +600,54 @@
     }
 
 
+    /* ================= 活動回饋表單（資訊頁置頂） ================= */
+    .feedback-banner {
+      position: relative; display: flex; align-items: center; gap: 18px;
+      margin-bottom: 20px; padding: 22px 24px; border-radius: 18px; overflow: hidden;
+      text-decoration: none; color: #fff;
+      background: linear-gradient(120deg, #ff7a45 0%, #ff4d6d 55%, #c13584 100%);
+      box-shadow: 0 10px 26px rgba(255, 77, 109, .32);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .feedback-banner::before, .feedback-banner::after {
+      content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.14); pointer-events: none;
+    }
+    .feedback-banner::before { width: 190px; height: 190px; right: -50px; top: -80px; }
+    .feedback-banner::after { width: 120px; height: 120px; right: 150px; bottom: -70px; }
+    .feedback-banner:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255, 77, 109, .42); }
+    .feedback-banner:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+    .feedback-icon {
+      position: relative; z-index: 1; flex: none; width: 60px; height: 60px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 32px;
+      background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.4);
+      animation: feedbackWiggle 3.2s ease-in-out infinite;
+    }
+    @keyframes feedbackWiggle {
+      0%, 82%, 100% { transform: rotate(0); }
+      86% { transform: rotate(-9deg); }
+      90% { transform: rotate(9deg); }
+      94% { transform: rotate(-5deg); }
+    }
+    .feedback-text { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .feedback-tag { font-size: 11px; font-weight: 800; letter-spacing: .14em; opacity: .85; }
+    .feedback-title { font-size: 24px; font-weight: 900; line-height: 1.25; }
+    .feedback-desc { font-size: 14px; line-height: 1.55; opacity: .95; }
+    .feedback-btn {
+      position: relative; z-index: 1; flex: none; padding: 12px 22px; border-radius: 999px;
+      background: #fff; color: #d6336c; font-size: 15px; font-weight: 900; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,.14);
+    }
+    @media (max-width: 640px) {
+      .feedback-banner { flex-wrap: wrap; padding: 18px 16px; gap: 14px; }
+      .feedback-icon { width: 50px; height: 50px; font-size: 27px; }
+      .feedback-title { font-size: 20px; }
+      .feedback-btn { width: 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .feedback-icon { animation: none; }
+      .feedback-banner { transition: none; }
+    }
+
     /* ================= 臨時異動標示 ================= */
     .live-notice {
       margin-bottom: 18px; padding: 14px 18px; border-radius: 14px;
@@ -909,6 +957,23 @@
 
     <!-- ==================== 分頁二：大會資訊與聯絡 ==================== -->
     <div id="page-info" class="page-section">
+      <!-- 0. 活動回饋表單（置頂、醒目） -->
+      <a
+        class="feedback-banner"
+        href="https://docs.google.com/forms/d/e/1FAIpQLSfDTAczdPQrCLf1lSvONmD2RvGcZ7brvwXmjTDfJq7UMPpFfA/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="前往活動回饋表單（另開新分頁）"
+      >
+        <span class="feedback-icon" aria-hidden="true">📝</span>
+        <span class="feedback-text">
+          <span class="feedback-tag">GIVE US FEEDBACK</span>
+          <span class="feedback-title">活動回饋表單</span>
+          <span class="feedback-desc">參加完比賽了嗎？花 1 分鐘告訴我們你的感受，讓下一屆更好！</span>
+        </span>
+        <span class="feedback-btn">立即填寫 ↗</span>
+      </a>
+
       <!-- 1. 資訊手冊 -->
       <section class="panel-card">
         <div class="panel-header">
