@@ -84,5 +84,5 @@ window.LIVE_UPDATES = [
   // 羽球場 四：中正大學 2 : 3 政治（政治勝）
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 四", scoreA: 2, scoreB: 3, winner: "B" },
   // 羽球場 三：清華大學A vs 台師大 → 成績尚未回報，等拿到後再補一行 result
-  { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 三", scoreA: 0, scoreB: 0, note:"待公布" }
+  { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 三", scoreA: 2, scoreB: 3, winner: "B" }
 ];
