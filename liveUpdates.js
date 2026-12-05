@@ -120,6 +120,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "12:00", venue: "室內場地二", scoreA: 51, scoreB: 56, winner: "B" },
   // 12/5 男排 13:00 室內場地二：臺中教大 vs 政治大學
   { action: "result", sport: "排球", date: "12/5", time: "13:00", venue: "室內場地二", scoreA: 50, scoreB: 33, winner: "A" },
+  // 12/5 女排 14:00 室內場地一：政治大學 vs 北市大
+  { action: "result", sport: "排球", date: "12/5", time: "14:00", venue: "室內場地一", scoreA: 47, scoreB: 61, winner: "B" },
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
@@ -156,4 +158,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "13:20", venue: "羽球場 一", scoreA: 3, scoreB: 1, winner: "A" },
   // 12/5 羽球 13:20 羽球場三：C冠（中正大學）vs B亞（臺師大）
   { action: "result", sport: "羽球", date: "12/5", time: "13:20", venue: "羽球場 三", scoreA: 0, scoreB: 3, winner: "B" },
+  // 12/5 羽球 13:20 羽球場二：B冠（清華大學A）vs C亞（政治大學）
+  { action: "result", sport: "羽球", date: "12/5", time: "13:20", venue: "羽球場 二", scoreA: 3, scoreB: 2, winner: "A" },
+  // 12/5 羽球 13:20 羽球場四：D冠（北市大）vs A亞（東華教育）
+  { action: "result", sport: "羽球", date: "12/5", time: "13:20", venue: "羽球場 四", scoreA: 3, scoreB: 1, winner: "A" },
 ];
