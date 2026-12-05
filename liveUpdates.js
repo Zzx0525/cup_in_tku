@@ -55,9 +55,12 @@ window.LIVE_UPDATED_AT = "12/5 10:20";   // 例如 "12/5 10:12"
 
 // 臨時異動清單
 window.LIVE_UPDATES = [
-    { action: "delay", sport: "羽球", date: "12/5", from: "09:20", minutes: 30,
+  // ---------- 羽球 12/5：設備問題延誤，09:20 起所有場次順延 ----------
+  { action: "delay", sport: "羽球", date: "12/5", from: "09:20", minutes: 30,
     note: "前一輪因設備問題延誤，後續賽程順延約 40 分鐘" },
-      { action: "delay", sport: "排球", date: "12/5", minutes: 20,
+
+  // ---------- 排球 12/5：所有場地延後 20 分鐘 ----------
+  { action: "delay", sport: "排球", date: "12/5", minutes: 20,
     note: "排球場地延後 20 分鐘" },
 
   // ---------- 排球場地二 第三場（原 10:00）延後到共 60 分鐘 → 11:00 開打 ----------
@@ -68,82 +71,81 @@ window.LIVE_UPDATES = [
   // ---------- 排球後續場次（原 11:00 起，兩個場地）再順延 40 分鐘（累計 60 分鐘） ----------
   { action: "delay", sport: "排球", date: "12/5", from: "11:20", minutes: 40,
     note: "場地二延誤，後續排球場次順延" },
-  
-  
-  //籃球
-  // 籃球 12/5 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝
-  { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 一",scoreA: 73, scoreB: 47, winner: "A" },
-  // 籃球 12/5 08:30 籃球場 二：師範大學 24 : 54 台東大學，台東大學勝
+
+
+  // ===== 籃球 =====
+  // 12/5 籃球 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝
+  { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 一", scoreA: 73, scoreB: 47, winner: "A" },
+  // 12/5 籃球 08:30 籃球場 二：師範大學 24 : 54 台東大學，台東大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 二", scoreA: 24, scoreB: 54, winner: "B" },
-  // 籃球 12/5 09:30 籃球場 二：嘉義大學 0 : 20 清華大學，清華大學勝
+  // 12/5 籃球 09:30 籃球場 二：嘉義大學 0 : 20 清華大學，清華大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "09:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
-  // 12/5 籃球 09:30 籃球場 一：臺南大學 vs 臺中教育大學
+  // 12/5 籃球 09:30 籃球場 一：台南大學 37 : 24 台中教育大學，台南大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "09:30", venue: "籃球場 一", scoreA: 37, scoreB: 24, winner: "A" },
   // 12/5 籃球 10:30 籃球場 一：屏東大學 53 : 34 東華大學，屏東大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "10:30", venue: "籃球場 一", scoreA: 53, scoreB: 34, winner: "A" },
   // 12/5 籃球 10:30 籃球場 二：師範大學 24 : 34 政治大學，政治大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "10:30", venue: "籃球場 二", scoreA: 24, scoreB: 34, winner: "B" },
-  // 12/5 籃球 11:30 籃球場 一：臺南大學 vs 北教大教經
+  // 12/5 籃球 11:30 籃球場 一：台南大學 45 : 36 北教大教經，台南大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "11:30", venue: "籃球場 一", scoreA: 45, scoreB: 36, winner: "A" },
-  // 12/5 籃球 11:30 籃球場 二：嘉義大學 vs 北教大教育
+  // 12/5 籃球 11:30 籃球場 二：嘉義大學 0 : 20 北教大教育，北教大教育勝
   { action: "result", sport: "籃球", date: "12/5", time: "11:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
-  // 12/5 籃球 13:00 籃球場 一：淡江大學 vs 東華大學
+  // 12/5 籃球 13:00 籃球場 一：淡江大學 53 : 46 東華大學，淡江大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "13:00", venue: "籃球場 一", scoreA: 53, scoreB: 46, winner: "A" },
-  
-  //排球
-  // 排球 12/5 08:00 室內場地一：暨南大學 44 : 50 彰師大，彰師大勝
-  { action: "result", sport: "排球", date: "12/5", time: "08:20", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
-  // 排球 12/5 08:00 室內場地二：臺北教大（教育） 63 : 46 屏東大學，臺北教大勝
-  { action: "result", sport: "排球", date: "12/5", time: "08:20", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
-  // 12/5 排球 09:00 室內場地一：清華大學 vs 淡江大學
-  { action: "result", sport: "排球", date: "12/5", time: "09:20", venue: "室內場地一", scoreA: 33, scoreB: 50, winner: "B" },
-  // 12/5 排球 09:00（延後後 09:20）室內場地二：高師大 54 : 63 臺南大學，臺南大學勝
-  { action: "result", sport: "排球", date: "12/5", time: "09:20", venue: "室內場地二", scoreA: 54, scoreB: 63, winner: "B" },
-  // 12/5 排球 10:00（延後後 10:20）室內場地一：臺中教大 50 : 37 中正大學，臺中教大勝
-  { action: "result", sport: "排球", date: "12/5", time: "10:20", venue: "室內場地一", scoreA: 50, scoreB: 37, winner: "A" },
-  // 12/5 排球 10:00 室內場地二：政治大學 vs 嘉義大學
+
+  // ===== 排球 =====
+  // 12/5 排球 08:00（延後後 08:20） 室內場地一：1 暨南大學 44 : 50 2 彰師大，2 彰師大勝
+  { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
+  // 12/5 排球 08:00（延後後 08:20） 室內場地二：3 臺北教大（教育） 63 : 46 4 屏東大學，3 臺北教大（教育）勝
+  { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
+  // 12/5 排球 09:00（延後後 09:20） 室內場地一：5 清華大學 33 : 50 6 淡江大學，6 淡江大學勝
+  { action: "result", sport: "排球", date: "12/5", time: "09:00", venue: "室內場地一", scoreA: 33, scoreB: 50, winner: "B" },
+  // 12/5 排球 09:00（延後後 09:20） 室內場地二：7 高師大 54 : 63 8 臺南大學，8 臺南大學勝
+  { action: "result", sport: "排球", date: "12/5", time: "09:00", venue: "室內場地二", scoreA: 54, scoreB: 63, winner: "B" },
+  // 12/5 排球 10:00（延後後 10:20） 室內場地一：9 臺中教大 50 : 37 10 中正大學，9 臺中教大勝
+  { action: "result", sport: "排球", date: "12/5", time: "10:00", venue: "室內場地一", scoreA: 50, scoreB: 37, winner: "A" },
+  // 12/5 排球 10:00（延後後 11:00） 室內場地二：12 政治大學 50 : 31 13 嘉義大學，12 政治大學勝
   { action: "result", sport: "排球", date: "12/5", time: "10:00", venue: "室內場地二", scoreA: 50, scoreB: 31, winner: "A" },
-  // 12/5 排球 11:00 室內場地一：暨南大學 vs 臺北教大（教育）
+  // 12/5 排球 11:00（延後後 12:00） 室內場地一：1 暨南大學 42 : 50 3 臺北教大（教育），3 臺北教大（教育）勝
   { action: "result", sport: "排球", date: "12/5", time: "11:00", venue: "室內場地一", scoreA: 42, scoreB: 50, winner: "B" },
-  // 12/5 排球 11:00 室內場地二：彰師大 vs 屏東大學
+  // 12/5 排球 11:00（延後後 12:00） 室內場地二：2 彰師大 50 : 33 4 屏東大學，2 彰師大勝
   { action: "result", sport: "排球", date: "12/5", time: "11:00", venue: "室內場地二", scoreA: 50, scoreB: 33, winner: "A" },
-  // 12/5 排球 12:00 室內場地一：清華大學 vs 高師大
+  // 12/5 排球 12:00（延後後 13:00） 室內場地一：5 清華大學 53 : 56 7 高師大，7 高師大勝
   { action: "result", sport: "排球", date: "12/5", time: "12:00", venue: "室內場地一", scoreA: 53, scoreB: 56, winner: "B" },
-  // 12/5 排球 13:00 室內場地一：臺中教大 vs 臺北教大（教經管）
+  // 12/5 排球 13:00（延後後 14:00） 室內場地一：9 臺中教大 50 : 33 11 臺北教大（教經管），9 臺中教大勝
   { action: "result", sport: "排球", date: "12/5", time: "13:00", venue: "室內場地一", scoreA: 50, scoreB: 33, winner: "A" },
-  // 12/5 排球 12:00 室內場地二：淡江大學 vs 臺南大學
+  // 12/5 排球 12:00（延後後 13:00） 室內場地二：6 淡江大學 51 : 56 8 臺南大學，8 臺南大學勝
   { action: "result", sport: "排球", date: "12/5", time: "12:00", venue: "室內場地二", scoreA: 51, scoreB: 56, winner: "B" },
 
-  
-  // 羽球
-  // 羽球場 一：北教大A 5 : 0 東華教行
+  // ===== 羽球 =====
+  // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
-  // 羽球場 二：台南大學 5 : 0 東華教育
+  // 12/5 羽球 08:00 羽球場 二：台南大學 5 : 0 東華教育，台南大學勝
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 二", scoreA: 5, scoreB: 0, winner: "A" },
-  // 羽球場 四：中正大學 2 : 3 政治（政治勝）
+  // 12/5 羽球 08:00 羽球場 四：中正大學 2 : 3 政治，政治勝
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 四", scoreA: 2, scoreB: 3, winner: "B" },
-  // 羽球場 三：清華大學A 2 : 3 台師大（台師大勝）
+  // 12/5 羽球 08:00 羽球場 三：清華大學A 2 : 3 台師大，台師大勝
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 三", scoreA: 2, scoreB: 3, winner: "B" },
-  // 12/5 羽球 09:20（延後後 09:50/10:00）羽球場 一：北市大 5 : 0 清華大學B
+  // 12/5 羽球 09:20（延後後 09:50） 羽球場 一：北市大 5 : 0 清華大學B，北市大勝
   { action: "result", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
-  // 12/5 羽球 09:20 羽球場 二：北教大A 0 : 5 臺南大學，臺南大學勝
+  // 12/5 羽球 09:20（延後後 09:50） 羽球場 二：北教大A 0 : 5 台南大學，台南大學勝
   { action: "result", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 二", scoreA: 0, scoreB: 5, winner: "B" },
-  // 12/5 羽球 09:20 羽球場 三：東華教行 vs 東華教育
+  // 12/5 羽球 09:20（延後後 09:50） 羽球場 三：東華教行 1 : 4 東華教育，東華教育勝
   { action: "result", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 三", scoreA: 1, scoreB: 4, winner: "B" },
-  // 12/5 羽球 09:20 羽球場 四：清華大學A vs 北教大B
+  // 12/5 羽球 09:20（延後後 09:50） 羽球場 四：清華大學A 3 : 2 北教大B，清華大學A勝
   { action: "result", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 四", scoreA: 3, scoreB: 2, winner: "A" },
-  // 12/5 羽球 10:40 羽球場 二：北市大 vs 臺中教育大學
+  // 12/5 羽球 10:40（延後後 11:10） 羽球場 二：北市大 3 : 2 台中教育大學，北市大勝
   { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 二", scoreA: 3, scoreB: 2, winner: "A" },
-  // 12/5 羽球 10:40 羽球場 四：東華教行 vs 臺南大學
+  // 12/5 羽球 10:40（延後後 11:10） 羽球場 四：東華教行 0 : 5 台南大學，台南大學勝
   { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 四", scoreA: 0, scoreB: 5, winner: "B" },
-  // 12/5 羽球 10:40 羽球場 三：北教大A vs 東華教育
+  // 12/5 羽球 10:40（延後後 11:10） 羽球場 三：北教大A 1 : 4 東華教育，東華教育勝
   { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 三", scoreA: 1, scoreB: 4, winner: "B" },
-  // 12/5 羽球 10:40 羽球場 一：中正大學 vs 北教大教經
+  // 12/5 羽球 10:40（延後後 11:10） 羽球場 一：中正大學 4 : 1 北教大教經，中正大學勝
   { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 一", scoreA: 4, scoreB: 1, winner: "A" },
-  // 12/5 羽球 12:00 羽球場 三：清華教科B vs 臺中教育大學
+  // 12/5 羽球 12:00（延後後 12:30） 羽球場 三：清華教科B 0 : 5 台中教育大學，台中教育大學勝
   { action: "result", sport: "羽球", date: "12/5", time: "12:00", venue: "羽球場 三", scoreA: 0, scoreB: 5, winner: "B" },
-  // 12/5 羽球 12:00 羽球場 一：台師大 vs 北教大B
+  // 12/5 羽球 12:00（延後後 12:30） 羽球場 一：台師大 2 : 3 北教大B，北教大B勝
   { action: "result", sport: "羽球", date: "12/5", time: "12:00", venue: "羽球場 一", scoreA: 2, scoreB: 3, winner: "B" },
-  // 12/5 羽球 12:00 羽球場 二：政治大學 vs 北教大教經
+  // 12/5 羽球 12:00（延後後 12:30） 羽球場 二：政治大學 2 : 3 北教大教經，北教大教經勝
   { action: "result", sport: "羽球", date: "12/5", time: "12:00", venue: "羽球場 二", scoreA: 2, scoreB: 3, winner: "B" },
-  ];
+];
