@@ -22,7 +22,8 @@ function matchesTarget(m, u) {
   if (u.sport && m.sport !== u.sport) return false;
   if (u.date && m.date !== u.date) return false;
   if (u.venue && m.venue !== u.venue) return false;
-  if (u.time && m.time !== u.time) return false;
+  // time 可寫「原訂時間」或「延後後的新時間」，兩種都找得到
+  if (u.time && m.time !== u.time && m.origTime !== u.time) return false;
   if (u.stage && !String(m.stage).includes(u.stage)) return false;
   if (u.team && !(String(m.teamA).includes(u.team) || String(m.teamB).includes(u.team))) return false;
   return true;
@@ -65,8 +66,8 @@ function computeLiveData(updates) {
       return;
     }
 
-    if (!["delay", "cancel", "edit", "result"].includes(u.action)) {
-      liveWarnings.push(`${label}：不認得的 action（只能是 delay / cancel / edit / result / add）`);
+    if (!["delay", "cancel", "edit", "result", "finish"].includes(u.action)) {
+      liveWarnings.push(`${label}：不認得的 action（只能是 delay / cancel / edit / result / finish / add）`);
       return;
     }
 
@@ -113,6 +114,13 @@ function computeLiveData(updates) {
       if (u.action === "cancel") {
         hit++;
         m.status = "cancelled";
+        if (u.note) m.note = u.note;
+        return;
+      }
+
+      if (u.action === "finish") {
+        hit++;
+        m.finished = true;
         if (u.note) m.note = u.note;
         return;
       }
@@ -212,7 +220,11 @@ function statusBaseBadgeHtml(match) {
 function statusBadgeHtml(match) {
   return (
     statusBaseBadgeHtml(match) +
-    (match.result ? `<span class="live-badge finished">已結束</span>` : "")
+    (match.result
+      ? `<span class="live-badge finished">已結束</span>`
+      : match.finished
+        ? `<span class="live-badge finished">已結束・成績待公布</span>`
+        : "")
   );
 }
 
@@ -256,6 +268,10 @@ function statusText(match) {
     text +=
       ` ｜ 狀態：${map[match.status]}` +
       (match.origTime ? `（原 ${match.origTime}）` : "");
+  }
+
+  if (match.finished && !match.result) {
+    text += " ｜ 狀態：已結束（成績待公布）";
   }
 
   if (match.result) {
@@ -1439,7 +1455,8 @@ function renderCurrentSchedule() {
         item.start &&
         item.end &&
         item.match.status !== "cancelled" &&
-        !item.match.result
+        !item.match.result &&
+        !item.match.finished
     );
 
   const sportOrder = ["籃球", "排球", "羽球"];

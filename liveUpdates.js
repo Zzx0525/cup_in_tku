@@ -74,12 +74,12 @@ window.LIVE_UPDATES = [
 
   //排球
   // 排球 12/5 08:00 室內場地一：暨南大學 44 : 50 彰師大，彰師大勝
-  { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
+  { action: "result", sport: "排球", date: "12/5", time: "08:20", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
   // 排球 12/5 08:00 室內場地二：臺北教大（教育） 63 : 46 屏東大學，臺北教大勝
-  { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
+  { action: "result", sport: "排球", date: "12/5", time: "08:20", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
   // 12/5 排球 09:00 室內場地一：清華大學 vs 淡江大學
-  { action: "result", sport: "排球", date: "12/5", time: "09:00", venue: "室內場地一", scoreA: 33, scoreB: 50, winner: "B" },
-
+  { action: "result", sport: "排球", date: "12/5", time: "09:20", venue: "室內場地一", scoreA: 33, scoreB: 50, winner: "B" },
+  
   
   // 羽球
   // 羽球場 一：北教大A 5 : 0 東華教行
