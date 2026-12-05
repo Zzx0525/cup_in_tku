@@ -92,7 +92,9 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "籃球", date: "12/5", time: "11:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
   // 12/5 籃球 13:00 籃球場 一：淡江大學 53 : 46 東華大學，淡江大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "13:30", venue: "籃球場 一", scoreA: 53, scoreB: 46, winner: "A" },
-
+  // 12/5 籃球 14:00 籃球場 一：台東大學 vs 政治大學
+  { action: "result", sport: "籃球", date: "12/5", time: "14:00", venue: "籃球場 一", scoreA: 29, scoreB: 16, winner: "A" },
+  
   // ===== 排球 =====
   // 12/5 排球 08:00（延後後 08:20） 室內場地一：1 暨南大學 44 : 50 2 彰師大，2 彰師大勝
   { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
@@ -116,7 +118,9 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "13:00", venue: "室內場地一", scoreA: 50, scoreB: 33, winner: "A" },
   // 12/5 排球 12:00（延後後 13:00） 室內場地二：6 淡江大學 51 : 56 8 臺南大學，8 臺南大學勝
   { action: "result", sport: "排球", date: "12/5", time: "12:00", venue: "室內場地二", scoreA: 51, scoreB: 56, winner: "B" },
-
+  // 12/5 男排 13:00 室內場地二：臺中教大 vs 政治大學
+  { action: "result", sport: "排球", date: "12/5", time: "13:00", venue: "室內場地二", scoreA: 50, scoreB: 33, winner: "A" },
+  
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
@@ -148,4 +152,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "12:00", venue: "羽球場 一", scoreA: 2, scoreB: 3, winner: "B" },
   // 12/5 羽球 12:00（延後後 12:30） 羽球場 二：政治大學 2 : 3 北教大教經，北教大教經勝
   { action: "result", sport: "羽球", date: "12/5", time: "12:00", venue: "羽球場 二", scoreA: 2, scoreB: 3, winner: "B" },
+  // 12/5 羽球 13:20 羽球場一：A冠（臺南大學）vs D亞（臺中教育大學）
+  { action: "result", sport: "羽球", date: "12/5", time: "13:20", venue: "羽球場 一", scoreA: 3, scoreB: 1, winner: "A" },
+  // 12/5 羽球 13:20 羽球場三：C冠（中正大學）vs B亞（臺師大）
+  { action: "result", sport: "羽球", date: "12/5", time: "13:20", venue: "羽球場 三", scoreA: 0, scoreB: 3, winner: "B" },
 ];
