@@ -100,14 +100,14 @@ const RAW_SCHEDULE_DATA = [
   { sport: "羽球", date: "12/5", stage: "預賽", time: "12:00", duration: 70, venue: "羽球場 一", teamA: "臺師大", teamB: "北教大B", type: "prelim" },
   { sport: "羽球", date: "12/5", stage: "預賽", time: "12:00", duration: 70, venue: "羽球場 二", teamA: "政治大學", teamB: "北教大教經", type: "prelim" },
   { sport: "羽球", date: "12/5", stage: "預賽", time: "12:00", duration: 70, venue: "羽球場 三", teamA: "清華教科B", teamB: "臺中教育大學", type: "prelim" },
-  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 一", teamA: "A冠", teamB: "D亞", type: "final" },
+  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 一", teamA: "A冠(台南大學)", teamB: "D亞(臺中教育大學)", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 二", teamA: "B冠", teamB: "C亞", type: "final" },
-  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 三", teamA: "C冠", teamB: "B亞", type: "final" },
-  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 四", teamA: "D冠", teamB: "A亞", type: "final" },
+  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 三", teamA: "C冠", teamB: "B亞(臺師大)", type: "final" },
+  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 四", teamA: "D冠(北市大)", teamB: "A亞(東華教育)", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "14:40", duration: 70, venue: "羽球場 一", teamA: "四強賽 一", teamB: "", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "14:40", duration: 70, venue: "羽球場 二", teamA: "四強賽 二", teamB: "", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "16:00", duration: 70, venue: "羽球場 一", teamA: "季殿賽", teamB: "", type: "final" },
-  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "16:00", duration: 70, venue: "羽球場 二", teamA: "冠亞賽", teamB: "", type: "final" },
+  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "16:00", duration: 70, venue: "羽球場 二", teamA: "冠亞賽", teamB: "", type: "final" }
 ];
 
 window.SCHEDULE_DATA = RAW_SCHEDULE_DATA.map((item) => ({
