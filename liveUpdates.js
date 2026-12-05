@@ -79,7 +79,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "08:20", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
   // 12/5 排球 09:00 室內場地一：清華大學 vs 淡江大學
   { action: "result", sport: "排球", date: "12/5", time: "09:20", venue: "室內場地一", scoreA: 33, scoreB: 50, winner: "B" },
-  
+  // 12/5 排球 09:00 室內場地二：高師大 vs 臺南大學
+  { action: "result", sport: "排球", date: "12/5", time: "09:00", venue: "室內場地二", scoreA: 54, scoreB: 63, winner: "B" },
   
   // 羽球
   // 羽球場 一：北教大A 5 : 0 東華教行
@@ -89,7 +90,7 @@ window.LIVE_UPDATES = [
   // 羽球場 四：中正大學 2 : 3 政治（政治勝）
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 四", scoreA: 2, scoreB: 3, winner: "B" },
   // 羽球場 三：清華大學A vs 台師大 
-  { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 三", scoreA: 2, scoreB: 3, winner: "B" }
+  { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 三", scoreA: 2, scoreB: 3, winner: "B" },
   // 12/5 羽球 09:20 羽球場 一：北市大 vs 清華大學B
   { action: "result", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
 ];
