@@ -45,7 +45,7 @@ const RAW_SCHEDULE_DATA = [
   { sport: "排球", date: "12/5", stage: "男排・預賽", time: "15:00", duration: 50, venue: "室內場地二", teamA: "3 臺北教大", teamB: "4 嘉義大學", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "16:00", duration: 50, venue: "室內場地一", teamA: "2 彰師大", teamB: "3 臺北教大（教育）", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "男排・預賽", time: "16:00", duration: 50, venue: "室內場地二", teamA: "8 北市大", teamB: "9 台灣師大", type: "prelim" },
-  { sport: "排球", date: "12/5", stage: "女排・預賽", time: "17:00", duration: 50, venue: "室內場地一", teamA: "5 清華大學", teamB: "8 臺南大學", type: "prelim" },
+  { sport: "排球", date: "12/5", stage: "女排・預賽", time: "17:00", duration: 50, venue: "室內場地一", teamA: "5 臺南大學", teamB: "8 清華大學", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "男排・預賽", time: "17:00", duration: 50, venue: "室內場地二", teamA: "1 臺中教大", teamB: "3 臺北教大", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "18:00", duration: 50, venue: "室內場地一", teamA: "6 淡江大學", teamB: "7 高師大", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "男排・預賽", time: "18:00", duration: 50, venue: "室內場地二", teamA: "2 政治大學", teamB: "4 嘉義大學", type: "prelim" },
