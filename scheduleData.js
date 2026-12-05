@@ -99,7 +99,6 @@ const RAW_SCHEDULE_DATA = [
   { sport: "羽球", date: "12/5", stage: "預賽", time: "10:40", duration: 70, venue: "羽球場 四", teamA: "東華教行", teamB: "臺南大學", type: "prelim" },
   { sport: "羽球", date: "12/5", stage: "預賽", time: "12:00", duration: 70, venue: "羽球場 一", teamA: "臺師大", teamB: "北教大B", type: "prelim" },
   { sport: "羽球", date: "12/5", stage: "預賽", time: "12:00", duration: 70, venue: "羽球場 二", teamA: "政治大學", teamB: "北教大教經", type: "prelim" },
-  { sport: "羽球", date: "12/5", stage: "預賽", time: "12:00", duration: 70, venue: "羽球場 三", teamA: "清華教科B", teamB: "臺中教育大學", type: "prelim" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 一", teamA: "A冠", teamB: "D亞", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 二", teamA: "B冠", teamB: "C亞", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "13:20", duration: 70, venue: "羽球場 三", teamA: "C冠", teamB: "B亞", type: "final" },
