@@ -132,6 +132,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "15:00", venue: "室內場地一", scoreA: 63, scoreB: 54, winner: "A" },
   // 12/5 男排 15:00 室內場地二：臺北教大 vs 嘉義大學
   { action: "result", sport: "排球", date: "12/5", time: "15:00", venue: "室內場地二", scoreA: 50, scoreB: 35, winner: "A" },
+  // 12/5 女排 16:00 室內場地一：彰師大 vs 臺北教大（教育）
+  { action: "result", sport: "排球", date: "12/5", time: "16:00", venue: "室內場地一", scoreA: 50, scoreB: 36, winner: "A" },
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
