@@ -648,6 +648,27 @@
       .feedback-banner { transition: none; }
     }
 
+    /* ================= 冠亞季軍 ================= */
+    .podium-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .podium-card { min-width: 0; padding: 16px; border: 1px solid #dce7f0; border-radius: 14px; background: #fbfdff; }
+    .podium-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid #e3eaf0; }
+    .podium-sport-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; background: #eef3f7; }
+    .podium-sport-icon.basketball { background: #fdebdc; }
+    .podium-sport-icon.volleyball { background: #e6f0fb; }
+    .podium-sport-icon.badminton { background: #e5f5ea; }
+    .podium-title { margin: 0; font-size: 18px; font-weight: 800; color: #18334d; }
+    .podium-rows { display: flex; flex-direction: column; gap: 8px; }
+    .podium-row { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 11px; background: #fff; border: 1px solid #e3eaf0; }
+    .podium-row.gold { background: linear-gradient(120deg, #fff6d6, #ffe9a6); border-color: #f0cf62; }
+    .podium-row.silver { background: linear-gradient(120deg, #f6f8fa, #e6ebf0); border-color: #cfd7df; }
+    .podium-row.bronze { background: linear-gradient(120deg, #fdf0e4, #f5d6b5); border-color: #e3b88a; }
+    .podium-row.fourth { background: #fff; }
+    .podium-medal { flex: none; width: 30px; text-align: center; font-size: 24px; line-height: 1; }
+    .podium-rank { flex: none; width: 40px; font-size: 13px; font-weight: 800; color: #52657a; }
+    .podium-team { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; color: #18334d; overflow-wrap: anywhere; }
+    .podium-row.gold .podium-team { font-size: 19px; }
+    .podium-team.pending { font-size: 14px; font-weight: 600; color: #8796a5; }
+
     /* ================= 臨時異動標示 ================= */
     .live-notice {
       margin-bottom: 18px; padding: 14px 18px; border-radius: 14px;
@@ -849,6 +870,7 @@
   <nav class="main-nav-bar" aria-label="主要功能分頁">
     <div class="main-nav-inner">
       <button type="button" class="page-tab-btn active" data-page="page-schedule">賽程查詢</button>
+      <button type="button" class="page-tab-btn" data-page="page-podium">🏆 冠亞季軍</button>
       <button type="button" class="page-tab-btn" data-page="page-info">大會資訊與聯絡</button>
     </div>
   </nav>
@@ -956,6 +978,19 @@
     </div>
 
     <!-- ==================== 分頁二：大會資訊與聯絡 ==================== -->
+    <!-- ==================== 分頁：冠亞季軍 ==================== -->
+    <div id="page-podium" class="page-section">
+      <section class="panel-card podium-intro">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" style="margin:0;">🏆 冠亞季軍</h2>
+            <p class="panel-desc" id="podium-desc" style="margin-top:4px;">各球類賽事結束後，名次會在這裡公布。</p>
+          </div>
+        </div>
+        <div class="podium-grid" id="podium-content"></div>
+      </section>
+    </div>
+
     <div id="page-info" class="page-section">
       <!-- 0. 活動回饋表單（置頂、醒目） -->
       <a
@@ -969,7 +1004,7 @@
         <span class="feedback-text">
           <span class="feedback-tag">GIVE US FEEDBACK</span>
           <span class="feedback-title">活動回饋表單</span>
-          <span class="feedback-desc">參加完比賽了嗎？花 1 分鐘告訴我們你的感受，感謝各位協助！</span>
+          <span class="feedback-desc">參加完比賽了嗎？花 1 分鐘告訴我們你的感受，讓下一屆更好！</span>
         </span>
         <span class="feedback-btn">立即填寫 ↗</span>
       </a>
