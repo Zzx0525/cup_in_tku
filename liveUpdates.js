@@ -174,4 +174,6 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "13:20", venue: "羽球場 四", scoreA: 3, scoreB: 1, winner: "A" },
   // 12/5 羽球 14:40 羽球場一：四強賽一（臺師大）vs 四強賽一（北市大）
   { action: "result", sport: "羽球", date: "12/5", time: "14:40", venue: "羽球場 一", scoreA: 3, scoreB: 0, winner: "A" },
+  // 12/5 羽球 14:40 羽球場二：四強賽二（臺南大學）vs 四強賽二（清華大學A）
+  { action: "result", sport: "羽球", date: "12/5", time: "14:40", venue: "羽球場 二", scoreA: 3, scoreB: 1, winner: "A" },
 ];
