@@ -128,4 +128,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 二", scoreA: 3, scoreB: 2, winner: "A" },
   // 12/5 羽球 10:40 羽球場 四：東華教行 vs 臺南大學
   { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 四", scoreA: 0, scoreB: 5, winner: "B" },
+  // 12/5 羽球 10:40 羽球場 三：北教大A vs 東華教育
+  { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 三", scoreA: 1, scoreB: 4, winner: "B" },
+  // 12/5 羽球 10:40 羽球場 一：中正大學 vs 北教大教經
+  { action: "result", sport: "羽球", date: "12/5", time: "10:40", venue: "羽球場 一", scoreA: 4, scoreB: 1, winner: "A" },
 ];
