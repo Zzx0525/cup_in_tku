@@ -1591,6 +1591,67 @@ function renderLiveNotices() {
   box.hidden = false;
 }
 
+// =====================================================
+// 冠亞季軍頁（資料來自 liveUpdates.js 的 window.LIVE_PODIUM）
+// =====================================================
+
+const PODIUM_SECTIONS = [
+  { key: "籃球", title: "籃球", icon: "🏀", cls: "basketball" },
+  { key: "女排", title: "排球・女排", icon: "🏐", cls: "volleyball" },
+  { key: "男排", title: "排球・男排", icon: "🏐", cls: "volleyball" },
+  { key: "羽球", title: "羽球", icon: "🏸", cls: "badminton" }
+];
+
+function renderPodium() {
+  const grid = document.getElementById("podium-content");
+  if (!grid) return;
+
+  const data = window.LIVE_PODIUM || {};
+  let announced = 0;
+
+  grid.innerHTML = PODIUM_SECTIONS.map((sec) => {
+    const p = data[sec.key] || {};
+
+    const row = (cls, medal, rank, name) => {
+      const text = String(name || "").trim();
+      if (text) announced++;
+
+      return `
+        <div class="podium-row ${cls}">
+          <span class="podium-medal" aria-hidden="true">${medal}</span>
+          <span class="podium-rank">${rank}</span>
+          <span class="podium-team ${text ? "" : "pending"}">${text ? escapeHtml(text) : "待公布"}</span>
+        </div>
+      `;
+    };
+
+    const fourth = String(p.fourth || "").trim();
+
+    return `
+      <section class="podium-card">
+        <div class="podium-head">
+          <span class="podium-sport-icon ${sec.cls}" aria-hidden="true">${sec.icon}</span>
+          <h3 class="podium-title">${escapeHtml(sec.title)}</h3>
+        </div>
+        <div class="podium-rows">
+          ${row("gold", "🥇", "冠軍", p.champion)}
+          ${row("silver", "🥈", "亞軍", p.runnerUp)}
+          ${row("bronze", "🥉", "季軍", p.third)}
+          ${fourth ? row("fourth", "🏅", "殿軍", fourth) : ""}
+        </div>
+      </section>
+    `;
+  }).join("");
+
+  const desc = document.getElementById("podium-desc");
+
+  if (desc) {
+    desc.textContent = announced > 0
+      ? "名次依各項賽事結果公布，尚未結束的項目顯示「待公布」。"
+      : "各球類賽事結束後，名次會在這裡公布。";
+  }
+}
+
 function refreshLiveView() {
   rebuildAllData();
 
@@ -1623,6 +1684,7 @@ function refreshLiveView() {
   applyFilters();
   renderCurrentSchedule();
   renderLiveNotices();
+  renderPodium();
 }
 
 // 每分鐘檢查 liveUpdates.js 是否有更新（觀眾不用重新整理）
@@ -1641,12 +1703,14 @@ async function pollLiveUpdates() {
     const prev = {
       updates: window.LIVE_UPDATES,
       notices: window.LIVE_NOTICES,
-      updatedAt: window.LIVE_UPDATED_AT
+      updatedAt: window.LIVE_UPDATED_AT,
+      podium: window.LIVE_PODIUM
     };
 
     window.LIVE_UPDATES = [];
     window.LIVE_NOTICES = [];
     window.LIVE_UPDATED_AT = "";
+    window.LIVE_PODIUM = {};
 
     try {
       new Function(text)();
@@ -1655,6 +1719,7 @@ async function pollLiveUpdates() {
       window.LIVE_UPDATES = prev.updates;
       window.LIVE_NOTICES = prev.notices;
       window.LIVE_UPDATED_AT = prev.updatedAt;
+      window.LIVE_PODIUM = prev.podium;
       console.warn("[liveUpdates] 設定檔語法有誤，已沿用上一版：", err);
       return;
     }
@@ -1670,6 +1735,7 @@ async function pollLiveUpdates() {
 
 window.addEventListener("DOMContentLoaded", () => {
   renderLiveNotices();
+  renderPodium();
   pollLiveUpdates();
   setInterval(pollLiveUpdates, LIVE_POLL_MS);
 });
