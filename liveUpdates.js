@@ -59,18 +59,16 @@ window.LIVE_UPDATES = [
     note: "前一輪因設備問題延誤，後續賽程順延約 40 分鐘" },
       { action: "delay", sport: "排球", date: "12/5", minutes: 20,
     note: "排球場地延後 20 分鐘" },
- window.LIVE_UPDATES = [
-    { action: "delay", sport: "羽球", date: "12/5", from: "09:20", minutes: 30,
-    note: "前一輪因設備問題延誤，後續賽程順延約 40 分鐘" },
-      { action: "delay", sport: "排球", date: "12/5", minutes: 20,
-    note: "排球場地延後 20 分鐘" },
-    // 注意：from / to 要寫「已延後 20 分鐘之後」的時間（10:00 → 10:20）
-    { action: "delay", sport: "排球", date: "12/5", venue: "室內場地二", from: "10:20", to: "10:20", minutes: 40,
+
+  // ---------- 排球場地二 第三場（原 10:00）延後到共 60 分鐘 → 11:00 開打 ----------
+  // 注意：from / to 要寫「已延後 20 分鐘之後」的時間（10:00 → 10:20）
+  { action: "delay", sport: "排球", date: "12/5", venue: "室內場地二", from: "10:20", to: "10:20", minutes: 40,
     note: "場地二延誤，延後至 60 分鐘" },
 
-    // ---------- 排球後續場次（原 11:00 起，兩個場地）再順延 40 分鐘（累計 60 分鐘） ----------
-    { action: "delay", sport: "排球", date: "12/5", from: "11:20", minutes: 40,
-    note: "場地二延誤，後續排球場次順延" }, 
+  // ---------- 排球後續場次（原 11:00 起，兩個場地）再順延 40 分鐘（累計 60 分鐘） ----------
+  { action: "delay", sport: "排球", date: "12/5", from: "11:20", minutes: 40,
+    note: "場地二延誤，後續排球場次順延" },
+  
   
   //籃球
   // 籃球 12/5 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝
@@ -82,11 +80,11 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "籃球", date: "12/5", time: "09:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
   // 12/5 籃球 09:30 籃球場 一：臺南大學 vs 臺中教育大學
   { action: "result", sport: "籃球", date: "12/5", time: "09:30", venue: "籃球場 一", scoreA: 37, scoreB: 24, winner: "A" },
-  // 12/5 籃球 10:30 籃球場 一：屏東大學 vs 東華大學
+  // 12/5 籃球 10:30 籃球場 一：屏東大學 53 : 34 東華大學，屏東大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "10:30", venue: "籃球場 一", scoreA: 53, scoreB: 34, winner: "A" },
-  // 12/5 籃球 10:30 籃球場 二：師範大學 vs 政治大學
+  // 12/5 籃球 10:30 籃球場 二：師範大學 24 : 34 政治大學，政治大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "10:30", venue: "籃球場 二", scoreA: 24, scoreB: 34, winner: "B" },
-   
+
   //排球
   // 排球 12/5 08:00 室內場地一：暨南大學 44 : 50 彰師大，彰師大勝
   { action: "result", sport: "排球", date: "12/5", time: "08:20", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
@@ -94,12 +92,12 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "08:20", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
   // 12/5 排球 09:00 室內場地一：清華大學 vs 淡江大學
   { action: "result", sport: "排球", date: "12/5", time: "09:20", venue: "室內場地一", scoreA: 33, scoreB: 50, winner: "B" },
-  // 12/5 排球 09:00 室內場地二：高師大 vs 臺南大學
-  { action: "result", sport: "排球", date: "12/5", time: "09:00", venue: "室內場地二", scoreA: 54, scoreB: 63, winner: "B" },
-  // 12/5 排球 10:00 室內場地一：臺中教大 vs 中正大學
-  { action: "result", sport: "排球", date: "12/5", time: "10:00", venue: "室內場地一", scoreA: 50, scoreB: 37, winner: "A" },
+  // 12/5 排球 09:00（延後後 09:20）室內場地二：高師大 54 : 63 臺南大學，臺南大學勝
+  { action: "result", sport: "排球", date: "12/5", time: "09:20", venue: "室內場地二", scoreA: 54, scoreB: 63, winner: "B" },
+  // 12/5 排球 10:00（延後後 10:20）室內場地一：臺中教大 50 : 37 中正大學，臺中教大勝
+  { action: "result", sport: "排球", date: "12/5", time: "10:20", venue: "室內場地一", scoreA: 50, scoreB: 37, winner: "A" },
 
-   
+  
   // 羽球
   // 羽球場 一：北教大A 5 : 0 東華教行
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
@@ -107,10 +105,10 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 二", scoreA: 5, scoreB: 0, winner: "A" },
   // 羽球場 四：中正大學 2 : 3 政治（政治勝）
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 四", scoreA: 2, scoreB: 3, winner: "B" },
-  // 羽球場 三：清華大學A vs 台師大 
+  // 羽球場 三：清華大學A 2 : 3 台師大（台師大勝）
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 三", scoreA: 2, scoreB: 3, winner: "B" },
-  // 12/5 羽球 09:20 羽球場 一：北市大 vs 清華大學B
+  // 12/5 羽球 09:20（延後後 09:50/10:00）羽球場 一：北市大 5 : 0 清華大學B
   { action: "result", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
-  // 12/5 羽球 09:20 羽球場 二：北教大A vs 臺南大學
+  // 12/5 羽球 09:20 羽球場 二：北教大A 0 : 5 臺南大學，臺南大學勝
   { action: "result", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 二", scoreA: 0, scoreB: 5, winner: "B" },
 ];
