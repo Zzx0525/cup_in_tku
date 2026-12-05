@@ -107,7 +107,7 @@ const RAW_SCHEDULE_DATA = [
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "14:40", duration: 70, venue: "羽球場 一", teamA: "四強賽 一", teamB: "", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "14:40", duration: 70, venue: "羽球場 二", teamA: "四強賽 二", teamB: "", type: "final" },
   { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "16:00", duration: 70, venue: "羽球場 一", teamA: "季殿賽", teamB: "", type: "final" },
-  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "16:00", duration: 70, venue: "羽球場 二", teamA: "冠亞賽", teamB: "", type: "final" }
+  { sport: "羽球", date: "12/5", stage: "複賽 / 決賽", time: "16:00", duration: 70, venue: "羽球場 二", teamA: "冠亞賽", teamB: "", type: "final" },
 ];
 
 window.SCHEDULE_DATA = RAW_SCHEDULE_DATA.map((item) => ({
