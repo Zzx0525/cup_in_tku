@@ -134,6 +134,11 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "15:00", venue: "室內場地二", scoreA: 50, scoreB: 35, winner: "A" },
   // 12/5 女排 16:00 室內場地一：彰師大 vs 臺北教大（教育）
   { action: "result", sport: "排球", date: "12/5", time: "16:00", venue: "室內場地一", scoreA: 50, scoreB: 36, winner: "A" },
+  // 12/5 男排 16:00 室內場地二：北市大 vs 台灣師大
+  { action: "result", sport: "排球", date: "12/5", time: "16:00", venue: "室內場地二", scoreA: 47, scoreB: 51, winner: "B" },
+  // 12/5 女排 17:00 室內場地一：清華大學 vs 臺南大學
+  { action: "result", sport: "排球", date: "12/5", time: "17:00", venue: "室內場地一", scoreA: 32, scoreB: 50, winner: "B" },
+
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
@@ -178,4 +183,6 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "14:40", venue: "羽球場 一", scoreA: 3, scoreB: 0, winner: "A" },
   // 12/5 羽球 14:40 羽球場二：四強賽二（臺南大學）vs 四強賽二（清華大學A）
   { action: "result", sport: "羽球", date: "12/5", time: "14:40", venue: "羽球場 二", scoreA: 3, scoreB: 1, winner: "A" },
+  // 12/5 羽球 16:00 羽球場二：冠亞賽（臺南大學 vs 臺灣師範大學）
+  { action: "result", sport: "羽球", date: "12/5", time: "16:00", venue: "羽球場 二", scoreA: 3, scoreB: 1, winner: "A" },
 ];
