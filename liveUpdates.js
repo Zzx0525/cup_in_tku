@@ -139,8 +139,11 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "16:00", venue: "室內場地二", scoreA: 47, scoreB: 51, winner: "B" },
   // 12/5 女排 17:00 室內場地一：清華大學 vs 臺南大學
   { action: "result", sport: "排球", date: "12/5", time: "17:00", venue: "室內場地一", scoreA: 32, scoreB: 50, winner: "B" },
-
-  
+  { action: "result", sport: "排球", date: "12/5", time: "18:00", venue: "室內場地一", scoreA: 2, scoreB: 1, winner: "A" },
+  { action: "result", sport: "排球", date: "12/5", time: "18:00", venue: "室內場地二", scoreA: 0, scoreB: 2, winner: "B" },
+  { action: "result", sport: "排球", date: "12/5", time: "19:00", venue: "室內場地一", scoreA: 2, scoreB: 0, winner: "A" },
+  { action: "result", sport: "排球", date: "12/5", time: "19:00", venue: "室內場地二", scoreA: 2, scoreB: 0, winner: "A" },
+    
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
