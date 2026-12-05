@@ -47,17 +47,20 @@
 
 // 置頂公告（會顯示在「目前賽程」上方；沒有公告就留空 []）
 window.LIVE_NOTICES = [
-  // "籃球 12/5 10:30 起賽程順延 20 分鐘，造成不便敬請見諒。",
+  "羽球、排球場次皆有延後異動，請參賽隊務持續關注最新消息",
 ];
 
 // 公告更新時間（選填，會顯示在公告旁）
-window.LIVE_UPDATED_AT = "";   // 例如 "12/5 10:12"
+window.LIVE_UPDATED_AT = "12/5 10:20";   // 例如 "12/5 10:12"
 
 // 臨時異動清單
 window.LIVE_UPDATES = [
     { action: "delay", sport: "羽球", date: "12/5", from: "09:20", minutes: 30,
-    note: "前一輪因設備問題延誤，後續賽程順延約 30 分鐘" },
-
+    note: "前一輪因設備問題延誤，後續賽程順延約 40 分鐘" },
+      { action: "delay", sport: "排球", date: "12/5", minutes: 20,
+    note: "排球場地延後 20 分鐘" },
+  
+  
   //籃球
   // 籃球 12/5 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 一",
@@ -66,14 +69,16 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 二", scoreA: 24, scoreB: 54, winner: "B" },
   // 籃球 12/5 09:30 籃球場 二：嘉義大學 0 : 20 清華大學，清華大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "09:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
-
+  // 12/5 籃球 09:30 籃球場 一：臺南大學 vs 臺中教育大學
+  { action: "result", sport: "籃球", date: "12/5", time: "09:30", venue: "籃球場 一", scoreA: 37, scoreB: 24, winner: "A" },
 
   //排球
   // 排球 12/5 08:00 室內場地一：暨南大學 44 : 50 彰師大，彰師大勝
   { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
   // 排球 12/5 08:00 室內場地二：臺北教大（教育） 63 : 46 屏東大學，臺北教大勝
   { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
-
+  // 12/5 排球 09:00 室內場地一：清華大學 vs 淡江大學
+  { action: "result", sport: "排球", date: "12/5", time: "09:00", venue: "室內場地一", scoreA: 33, scoreB: 50, winner: "B" },
 
   
   // 羽球
