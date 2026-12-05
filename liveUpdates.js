@@ -59,7 +59,18 @@ window.LIVE_UPDATES = [
     note: "前一輪因設備問題延誤，後續賽程順延約 40 分鐘" },
       { action: "delay", sport: "排球", date: "12/5", minutes: 20,
     note: "排球場地延後 20 分鐘" },
-  
+ window.LIVE_UPDATES = [
+    { action: "delay", sport: "羽球", date: "12/5", from: "09:20", minutes: 30,
+    note: "前一輪因設備問題延誤，後續賽程順延約 40 分鐘" },
+      { action: "delay", sport: "排球", date: "12/5", minutes: 20,
+    note: "排球場地延後 20 分鐘" },
+    // 注意：from / to 要寫「已延後 20 分鐘之後」的時間（10:00 → 10:20）
+    { action: "delay", sport: "排球", date: "12/5", venue: "室內場地二", from: "10:20", to: "10:20", minutes: 40,
+    note: "場地二延誤，延後至 60 分鐘" },
+
+    // ---------- 排球後續場次（原 11:00 起，兩個場地）再順延 40 分鐘（累計 60 分鐘） ----------
+    { action: "delay", sport: "排球", date: "12/5", from: "11:20", minutes: 40,
+    note: "場地二延誤，後續排球場次順延" }, 
   
   //籃球
   // 籃球 12/5 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝
