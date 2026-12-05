@@ -96,7 +96,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "09:20", venue: "室內場地二", scoreA: 54, scoreB: 63, winner: "B" },
   // 12/5 排球 10:00（延後後 10:20）室內場地一：臺中教大 50 : 37 中正大學，臺中教大勝
   { action: "result", sport: "排球", date: "12/5", time: "10:20", venue: "室內場地一", scoreA: 50, scoreB: 37, winner: "A" },
-
+  // 12/5 排球 10:00 室內場地二：政治大學 vs 嘉義大學
+  { action: "result", sport: "排球", date: "12/5", time: "10:00", venue: "室內場地二", scoreA: 50, scoreB: 31, winner: "A" },
   
   // 羽球
   // 羽球場 一：北教大A 5 : 0 東華教行
