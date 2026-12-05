@@ -58,23 +58,31 @@ window.LIVE_UPDATES = [
     { action: "delay", sport: "羽球", date: "12/5", from: "09:20", minutes: 30,
     note: "前一輪因設備問題延誤，後續賽程順延約 30 分鐘" },
 
-  // ---------- 籃球 12/5 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝 ----------
+  //籃球
+  // 籃球 12/5 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 一",
     scoreA: 73, scoreB: 47, winner: "A" },
-
+  // 籃球 12/5 08:30 籃球場 二：師範大學 24 : 54 台東大學，台東大學勝
+  { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 二", scoreA: 24, scoreB: 54, winner: "B" },
   // 籃球 12/5 09:30 籃球場 二：嘉義大學 0 : 20 清華大學，清華大學勝
   { action: "result", sport: "籃球", date: "12/5", time: "09:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
 
-  // 籃球 12/5 08:30 籃球場 二：師範大學 24 : 54 台東大學，台東大學勝
-  { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 二", scoreA: 24, scoreB: 54, winner: "B" },
 
-  // 羽球 12/5 羽球場 一：北市大 vs 清華大學B，實際開賽時間調整為 09:35
-  { action: "edit", sport: "羽球", date: "12/5", time: "09:20", venue: "羽球場 一", set: { time: "09:35" }, note: "實際開賽時間為09:35" },
+  //排球
   // 排球 12/5 08:00 室內場地一：暨南大學 44 : 50 彰師大，彰師大勝
   { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地一", scoreA: 44, scoreB: 50, winner: "B" },
-
   // 排球 12/5 08:00 室內場地二：臺北教大（教育） 63 : 46 屏東大學，臺北教大勝
   { action: "result", sport: "排球", date: "12/5", time: "08:00", venue: "室內場地二", scoreA: 63, scoreB: 46, winner: "A" },
-  // 羽球 12/5 08:00 羽球場 二：台南大學 5 : 0 東華教育，台南大學勝
+
+
+  
+  // 羽球
+  // 羽球場 一：北教大A 5 : 0 東華教行
+  { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 一", scoreA: 5, scoreB: 0, winner: "A" },
+  // 羽球場 二：台南大學 5 : 0 東華教育
   { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 二", scoreA: 5, scoreB: 0, winner: "A" },
+  // 羽球場 四：中正大學 2 : 3 政治（政治勝）
+  { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 四", scoreA: 2, scoreB: 3, winner: "B" },
+  // 羽球場 三：清華大學A vs 台師大 → 成績尚未回報，等拿到後再補一行 result
+  { action: "result", sport: "羽球", date: "12/5", time: "08:00", venue: "羽球場 三", scoreA: 0, scoreB: 0, note:"待公布" }
 ];
