@@ -199,4 +199,11 @@ window.LIVE_UPDATES = [
   // 12/5 羽球 16:00 羽球場二：冠亞賽（臺南大學 vs 臺灣師範大學）
   { action: "result", sport: "羽球", date: "12/5", time: "16:00", venue: "羽球場 二", scoreA: 2, scoreB: 3, winner: "B" },
   { action: "result", sport: "羽球", date: "12/5", time: "16:00", venue: "羽球場 一", scoreA: 1, scoreB: 3, winner: "B" },
+
+  window.LIVE_PODIUM = {
+  籃球: { champion: "", runnerUp: "", third: "" },
+  女排: { champion: "", runnerUp: "", third: "" },
+  男排: { champion: "", runnerUp: "", third: "" },
+  羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
+};
 ];
