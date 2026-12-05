@@ -87,7 +87,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "籃球", date: "12/5", time: "11:30", venue: "籃球場 一", scoreA: 45, scoreB: 36, winner: "A" },
   // 12/5 籃球 11:30 籃球場 二：嘉義大學 vs 北教大教育
   { action: "result", sport: "籃球", date: "12/5", time: "11:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
-
+  // 12/5 籃球 13:00 籃球場 一：淡江大學 vs 東華大學
+  { action: "result", sport: "籃球", date: "12/5", time: "13:00", venue: "籃球場 一", scoreA: 53, scoreB: 46, winner: "A" },
   
   //排球
   // 排球 12/5 08:00 室內場地一：暨南大學 44 : 50 彰師大，彰師大勝
@@ -108,7 +109,9 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "11:00", venue: "室內場地二", scoreA: 50, scoreB: 33, winner: "A" },
   // 12/5 排球 12:00 室內場地一：清華大學 vs 高師大
   { action: "result", sport: "排球", date: "12/5", time: "12:00", venue: "室內場地一", scoreA: 53, scoreB: 56, winner: "B" },
-
+  // 12/5 排球 13:00 室內場地一：臺中教大 vs 臺北教大（教經管）
+  { action: "result", sport: "排球", date: "12/5", time: "13:00", venue: "室內場地一", scoreA: 50, scoreB: 33, winner: "A" },
+  
   
   // 羽球
   // 羽球場 一：北教大A 5 : 0 東華教行
