@@ -18,12 +18,15 @@ function minutesToTime(min) {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-function matchesTarget(m, u) {
+// timeMode："orig" 用「原訂時間」比對；其餘用「目前（可能已延後）的時間」比對
+function matchesTarget(m, u, timeMode) {
   if (u.sport && m.sport !== u.sport) return false;
   if (u.date && m.date !== u.date) return false;
   if (u.venue && m.venue !== u.venue) return false;
-  // time 可寫「原訂時間」或「延後後的新時間」，兩種都找得到
-  if (u.time && m.time !== u.time && m.origTime !== u.time) return false;
+  if (u.time) {
+    const t = timeMode === "orig" ? m.origTime || m.time : m.time;
+    if (t !== u.time) return false;
+  }
   if (u.stage && !String(m.stage).includes(u.stage)) return false;
   if (u.team && !(String(m.teamA).includes(u.team) || String(m.teamB).includes(u.team))) return false;
   return true;
@@ -93,8 +96,31 @@ function computeLiveData(updates) {
 
     let hit = 0;
 
-    data.forEach((m) => {
-      if (!matchesTarget(m, u)) return;
+    // 找出要處理的比賽：
+    // - delay 的時間（time / from / to）一律用「目前時間」
+    // - 其他動作的 time：優先用「原訂時間」（賽程表上印的時間）；
+    //   找不到時才改用「延後後的新時間」，避免延後後的時間和別場原訂時間撞在一起
+    let pool;
+
+    if (u.action !== "delay" && u.time) {
+      pool = data.filter((m) => matchesTarget(m, u, "orig"));
+
+      if (pool.length === 0) {
+        pool = data.filter((m) => matchesTarget(m, u, "cur"));
+      }
+    } else {
+      pool = data.filter((m) => matchesTarget(m, u, "cur"));
+    }
+
+    // 登記比分一次只能對到一場，否則寧可不套用也不要寫錯場
+    if (u.action === "result" && pool.length > 1) {
+      liveWarnings.push(
+        `${label}：同時對到 ${pool.length} 場比賽，為避免登記錯場所以沒有套用（請加上 venue 或確認時間）`
+      );
+      return;
+    }
+
+    pool.forEach((m) => {
 
       if (u.action === "delay") {
         const t = timeToMinutes(m.time);
