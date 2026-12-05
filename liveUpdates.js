@@ -55,13 +55,10 @@ window.LIVE_UPDATED_AT = "";   // 例如 "12/5 10:12"
 
 // 臨時異動清單
 window.LIVE_UPDATES = [
-  // ★ 以下兩筆是「測試資料」，確認顯示效果後請刪除或在前面加 //
+    { action: "delay", sport: "羽球", date: "12/5", from: "09:20", minutes: 30,
+    note: "前一輪因設備問題延誤，後續賽程順延約 30 分鐘" },
 
-  // 測試 1：改期／改時間（籃球 12/5 師範大學 vs 政治大學，10:30 改到 10:50）
-  //{ action: "edit", sport: "籃球", date: "12/5", time: "10:30", venue: "籃球場 二",
-  //  set: { time: "10:50" }, note: "測試：因場地整理，延後 20 分鐘開賽(測試資料)" },
-
-  // 測試 2：登記比分（籃球 12/5 屏東大學 vs 淡江大學，78:65，A 隊勝）
-  //{ action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 一",
-  //  scoreA: 78, scoreB: 65 },
+  // ---------- 籃球 12/5 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝 ----------
+  { action: "result", sport: "籃球", date: "12/5", time: "08:30", venue: "籃球場 一",
+    scoreA: 73, scoreB: 47, winner: "A" },
 ];
