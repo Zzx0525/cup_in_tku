@@ -154,7 +154,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "15:00", venue: "室內場地二", scoreA: 2, scoreB: 0, winner: "A" },
   // 12/5 排球 16:00 室內場地二（男排・預賽）：8 北市大 2 : 1 9 台灣師大，8 北市大勝
   { action: "result", sport: "排球", date: "12/5", time: "16:00", venue: "室內場地二", scoreA: 2, scoreB: 1, winner: "A" }, 
-
+  //男排不確定比分跟獲勝
+  { action: "finish", sport: "排球", date: "12/5", time: "18:00", venue: "室內場地二", note: "已結束" },
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
