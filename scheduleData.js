@@ -25,6 +25,8 @@ const RAW_SCHEDULE_DATA = [
   { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "09:30", duration: 50, venue: "籃球場 一", teamA: "C冠", teamB: "D冠", type: "final" },
   { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "11:00", duration: 50, venue: "籃球場 一", teamA: "季殿賽", teamB: "", type: "final" },
   { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "12:00", duration: 50, venue: "籃球場 一", teamA: "冠亞賽", teamB: "", type: "final" },
+
+  
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "08:00", duration: 50, venue: "室內場地一", teamA: "1 暨南大學", teamB: "2 彰師大", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "08:00", duration: 50, venue: "室內場地二", teamA: "3 臺北教大（教育）", teamB: "4 屏東大學", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "09:00", duration: 50, venue: "室內場地一", teamA: "5 清華大學", teamB: "6 淡江大學", type: "prelim" },
@@ -50,7 +52,6 @@ const RAW_SCHEDULE_DATA = [
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "19:00", duration: 50, venue: "室內場地一", teamA: "10 中正大學", teamB: "11 臺北教大（教經管）", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "男排・預賽", time: "19:00", duration: 50, venue: "室內場地二", teamA: "5 臺南大學", teamB: "7 台東大學", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "20:00", duration: 50, venue: "室內場地一", teamA: "13 嘉義大學", teamB: "14 北市大", type: "prelim" },
-  { sport: "排球", date: "12/5", stage: "男排・預賽", time: "20:00", duration: 50, venue: "室內場地二", teamA: "8 北市大", teamB: "10 台北教大（教經管）", type: "prelim" },
   { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "08:00", duration: 50, venue: "女排場地", teamA: "A組冠軍(彰師大)", teamB: "D組亞軍(政治大學)【W-Q1】", type: "final" },
   { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "08:00", duration: 50, venue: "男排場地一", teamA: "1 臺中教大", teamB: "4 嘉義大學【M-G09】", type: "final" },
   { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "09:00", duration: 50, venue: "女排場地", teamA: "B組冠軍(臺南大學)", teamB: "C組亞軍(中正大學)【W-Q2】", type: "final" },
@@ -69,6 +70,8 @@ const RAW_SCHEDULE_DATA = [
   { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "15:00", duration: 50, venue: "男排場地一", teamA: "晉級席次4", teamB: "M-R2勝隊【M-S2】", type: "final" },
   { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "16:00", duration: 50, venue: "男排場地一", teamA: "M-S1敗隊", teamB: "M-S2敗隊【M-3】", type: "final" },
   { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "16:00", duration: 50, venue: "男排場地二", teamA: "M-S1勝隊", teamB: "M-S2勝隊【M-F】", type: "final" },
+
+  
   { sport: "羽球", date: "12/5", stage: "預賽", time: "08:00", duration: 70, venue: "羽球場 一", teamA: "北教大A", teamB: "東華教行", type: "prelim" },
   { sport: "羽球", date: "12/5", stage: "預賽", time: "08:00", duration: 70, venue: "羽球場 二", teamA: "臺南大學", teamB: "東華教育", type: "prelim" },
   { sport: "羽球", date: "12/5", stage: "預賽", time: "08:00", duration: 70, venue: "羽球場 三", teamA: "清華大學A", teamB: "臺師大", type: "prelim" },
