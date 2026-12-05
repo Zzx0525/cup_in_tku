@@ -91,7 +91,7 @@ window.LIVE_UPDATES = [
   // 12/5 籃球 11:30 籃球場 二：嘉義大學 0 : 20 北教大教育，北教大教育勝
   { action: "result", sport: "籃球", date: "12/5", time: "11:30", venue: "籃球場 二", scoreA: 0, scoreB: 20, winner: "B" },
   // 12/5 籃球 13:00 籃球場 一：淡江大學 53 : 46 東華大學，淡江大學勝
-  { action: "result", sport: "籃球", date: "12/5", time: "13:00", venue: "籃球場 一", scoreA: 53, scoreB: 46, winner: "A" },
+  { action: "result", sport: "籃球", date: "12/5", time: "13:30", venue: "籃球場 一", scoreA: 53, scoreB: 46, winner: "A" },
 
   // ===== 排球 =====
   // 12/5 排球 08:00（延後後 08:20） 室內場地一：1 暨南大學 44 : 50 2 彰師大，2 彰師大勝
