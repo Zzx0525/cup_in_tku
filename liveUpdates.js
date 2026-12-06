@@ -102,7 +102,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "籃球", date: "12/6", time: "08:30", venue: "籃球場 一", scoreA: 45, scoreB: 32, winner: "A" },
   // 12/6 籃球 09:30：臺南大學 vs 清華大學（編號 B），46：41，臺南大學勝。
   { action: "result", sport: "籃球", date: "12/6", time: "09:30", venue: "籃球場 一", scoreA: 46, scoreB: 41, winner: "A" },
-
+  // 12/6 籃球 11:00 籃球場一（籃球・季軍賽）：台東 42 : 29 清華，台東勝
+  { action: "result", sport: "籃球", date: "12/6", time: "11:00", venue: "籃球場 一", scoreA: 42, scoreB: 29, winner: "A" },
   
   
 // ===== 排球（比分為「局數」，例如 2 : 0）=====
