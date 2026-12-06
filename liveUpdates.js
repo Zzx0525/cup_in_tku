@@ -246,5 +246,5 @@ window.LIVE_UPDATES = [
     女排: { champion: "", runnerUp: "", third: "" },
     男排: { champion: "", runnerUp: "", third: "" },
     羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
-  },
+  }
 ];
