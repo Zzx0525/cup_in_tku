@@ -188,7 +188,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/6", time: "12:00", venue: "男排場地一", scoreA: 1, scoreB: 2, winner: "B" },
   // 12/6 排球 13:10 女排場地（女排・四強賽 W-S2）：淡江 2 : 0 中教大，淡江勝，晉級冠亞賽
   { action: "result", sport: "排球", date: "12/6", time: "13:10", venue: "女排場地", scoreA: 2, scoreB: 0, winner: "A" },
-
+  // 12/6 排球 13:10 女排場地（女排・四強賽 W-S2）：淡江 0 : 2 北市大，北市大勝，晉級冠亞賽
+  { action: "result", sport: "排球", date: "12/6", time: "13:10", venue: "女排場地", scoreA: 0, scoreB: 2, winner: "B" },
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
