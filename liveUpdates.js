@@ -52,7 +52,7 @@ window.LIVE_NOTICES = [
 ];
 
 // 公告更新時間（選填，會顯示在公告旁）
-window.LIVE_UPDATED_AT = "12/6 10:15";   // 例如 "12/5 10:12"
+window.LIVE_UPDATED_AT = "12/6 19:10";   // 例如 "12/5 10:12"
 
 // 臨時異動清單
 window.LIVE_UPDATES = [
@@ -250,12 +250,13 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "14:40", venue: "羽球場 二", scoreA: 3, scoreB: 1, winner: "A" },
   // 12/5 羽球 16:00 羽球場二：冠亞賽（臺南大學 vs 臺灣師範大學）
   { action: "result", sport: "羽球", date: "12/5", time: "16:00", venue: "羽球場 二", scoreA: 2, scoreB: 3, winner: "B" },
+  // 12/5 羽球 季軍(清華A vs 北市大)
   { action: "result", sport: "羽球", date: "12/5", time: "16:00", venue: "羽球場 一", scoreA: 1, scoreB: 3, winner: "B" },
 
   window.LIVE_PODIUM = {
-    籃球: { champion: "屏東大學", runnerUp: "臺南大學", third: "臺東大學" },
-    女排: { champion: "北市大", runnerUp: "中正大學", third: "淡江大學" },
-    男排: { champion: "臺師大", runnerUp: "臺南大學", third: "北教大" },
-    羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
+    籃球: { champion: "國立屏東大學 教育學系", runnerUp: "國立臺南大學 教育學系", third: "國立臺東大學 教育學系" },
+    女排: { champion: "臺北市立大學 教育學系", runnerUp: "國立中正大學 成人及繼續教育學系", third: "淡江大學 教育科技學系" },
+    男排: { champion: "國立臺灣師範大學 教育學系", runnerUp: "國立臺南大學 教育學系", third: "國立臺北教育大學 教育學系" },
+    羽球: { champion: "國立臺南大學 教育學系", runnerUp: "國立臺灣師範大學 教育學系", third: "臺北市立大學 教育學系" },
   }
 ];
