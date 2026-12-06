@@ -52,6 +52,8 @@ const RAW_SCHEDULE_DATA = [
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "19:00", duration: 50, venue: "室內場地一", teamA: "10 中正大學", teamB: "11 臺北教大（教經管）", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "男排・預賽", time: "19:00", duration: 50, venue: "室內場地二", teamA: "5 臺南大學", teamB: "7 台東大學", type: "prelim" },
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "20:00", duration: 50, venue: "室內場地一", teamA: "13 嘉義大學", teamB: "14 北市大", type: "prelim" },
+  { sport: "排球", date: "12/5", stage: "男排・預賽", time: "20:00", duration: 50, venue: "室內場地二", teamA: "8 北市大", teamB: "10 臺北教大（教經管）", type: "prelim" },
+ 
   { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "08:00", duration: 50, venue: "女排場地", teamA: "A組冠軍(彰師大)", teamB: "D組亞軍(政治大學)【W-Q1】", type: "final" },
   { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "08:00", duration: 50, venue: "男排場地一", teamA: "1 臺中教大", teamB: "4 嘉義大學【M-G09】", type: "final" },
   { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "09:00", duration: 50, venue: "女排場地", teamA: "B組冠軍(臺南大學)", teamB: "C組亞軍(中正大學)【W-Q2】", type: "final" },
