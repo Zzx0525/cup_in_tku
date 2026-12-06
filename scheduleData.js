@@ -21,10 +21,10 @@ const RAW_SCHEDULE_DATA = [
   { sport: "籃球", date: "12/5", stage: "預賽", time: "14:30", duration: 50, venue: "籃球場 一", teamA: "臺東大學", teamB: "政治大學", type: "prelim" },
   { sport: "籃球", date: "12/5", stage: "預賽", time: "15:30", duration: 50, venue: "籃球場 一", teamA: "臺中教育大學", teamB: "北教大教經", type: "prelim" },
   { sport: "籃球", date: "12/5", stage: "預賽", time: "16:30", duration: 50, venue: "籃球場 一", teamA: "清華大學", teamB: "北教大教育", type: "prelim" },
-  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "08:30", duration: 50, venue: "籃球場 一", teamA: "A冠", teamB: "B冠", type: "final" },
-  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "09:30", duration: 50, venue: "籃球場 一", teamA: "C冠", teamB: "D冠", type: "final" },
-  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "11:00", duration: 50, venue: "籃球場 一", teamA: "季殿賽", teamB: "", type: "final" },
-  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "12:00", duration: 50, venue: "籃球場 一", teamA: "冠亞賽", teamB: "", type: "final" },
+  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "08:30", duration: 50, venue: "籃球場 一", teamA: "四強賽(屏東大學)", teamB: "四強賽(臺東大學)", type: "final" },
+  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "09:30", duration: 50, venue: "籃球場 一", teamA: "四強賽(臺南大學)", teamB: "四強賽(清華大學)", type: "final" },
+  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "11:00", duration: 50, venue: "籃球場 一", teamA: "季殿賽(臺東大學)", teamB: "季殿賽(清華大學)", type: "final" },
+  { sport: "籃球", date: "12/6", stage: "複賽 / 決賽", time: "12:00", duration: 50, venue: "籃球場 一", teamA: "冠亞賽(屏東大學)", teamB: "冠亞賽(臺南大學)", type: "final" },
 
   
   { sport: "排球", date: "12/5", stage: "女排・預賽", time: "08:00", duration: 50, venue: "室內場地一", teamA: "1 暨南大學", teamB: "2 彰師大", type: "prelim" },
