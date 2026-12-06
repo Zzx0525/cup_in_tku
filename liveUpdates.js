@@ -190,8 +190,8 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/6", time: "10:00", venue: "女排場地", scoreA: 2, scoreB: 0, winner: "A" },
   // 12/6 排球 13:10 女排場地（女排・四強賽 W-S2）：淡江 0 : 2 北市大，北市大勝，晉級冠亞賽
   { action: "result", sport: "排球", date: "12/6", time: "13:10", venue: "女排場地", scoreA: 0, scoreB: 2, winner: "B" },
-  // 12/6 排球 14:00 男排場地一（男排・四強賽 M-S1）：北市大 1 : 2 國立臺北教育大學，國立臺北教育大學勝，晉級冠亞賽
-  { action: "result", sport: "排球", date: "12/6", time: "14:00", venue: "男排場地一", scoreA: 1, scoreB: 2, winner: "B" },
+  // 12/6 排球 13:00 男排場地一（男排・四強賽 M-S1）：北市大 1 : 2 國立臺北教育大學，國立臺北教育大學勝，晉級冠亞賽
+  { action: "result", sport: "排球", date: "12/6", time: "13:00", venue: "男排場地一", scoreA: 1, scoreB: 2, winner: "B" },
   // 12/6 排球 14:00 女排場地(季軍賽) 淡江 vs 彰師大 2：0 淡江 季軍
   { action: "result", sport: "排球", date: "12/6", time: "14:00", venue: "女排場地", teamA: "淡江大學", teamB: "彰師大", scoreA: 2, scoreB: 0, winner: "A" },
   // 12/6 排球 15:00 男排場地一（男排・四強賽 M-S2）：台灣師大 2 : 0 臺中教大，台灣師大勝，晉級冠亞賽
