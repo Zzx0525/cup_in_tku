@@ -234,7 +234,7 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "16:00", venue: "羽球場 一", scoreA: 1, scoreB: 3, winner: "B" },
 
   window.LIVE_PODIUM = {
-    籃球: { champion: "", runnerUp: "", third: "" },
+    籃球: { champion: "屏東大學", runnerUp: "臺南大學", third: "臺東大學" },
     女排: { champion: "", runnerUp: "", third: "" },
     男排: { champion: "", runnerUp: "", third: "" },
     羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
