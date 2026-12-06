@@ -152,6 +152,16 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/5", time: "16:00", venue: "室內場地二", scoreA: 2, scoreB: 1, winner: "A" }, 
   //男排不確定比分跟獲勝
   { action: "finish", sport: "排球", date: "12/5", time: "18:00", venue: "室內場地二", note: "已結束" },
+  // 12/6 排球 男排 08:00 中教大 2：0 嘉義大學，中教大勝
+  { action: "result", sport: "排球", date: "12/6", time: "08:00", venue: "男排場地一", scoreA: 2, scoreB: 0, winner: "A" },
+  // 12/6 排球 男排 09:00 清華大學 0：2 台東大學，台東勝
+  { action: "result", sport: "排球", date: "12/6", time: "09:00", venue: "男排場地一", scoreA: 0, scoreB: 2, winner: "B" },
+
+
+
+
+
+
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
@@ -201,9 +211,9 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "羽球", date: "12/5", time: "16:00", venue: "羽球場 一", scoreA: 1, scoreB: 3, winner: "B" },
 
   window.LIVE_PODIUM = {
-  籃球: { champion: "", runnerUp: "", third: "" },
-  女排: { champion: "", runnerUp: "", third: "" },
-  男排: { champion: "", runnerUp: "", third: "" },
-  羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
+    籃球: { champion: "", runnerUp: "", third: "" },
+    女排: { champion: "", runnerUp: "", third: "" },
+    男排: { champion: "", runnerUp: "", third: "" },
+    羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
   };
 ];
