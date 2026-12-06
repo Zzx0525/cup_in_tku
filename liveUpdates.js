@@ -95,7 +95,12 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "籃球", date: "12/5", time: "15:30", venue: "籃球場 一", scoreA: 29, scoreB: 56, winner: "B" },
   // 12/5 籃球 16:00 籃球場一：清華大學 vs 北教大教育
   { action: "result", sport: "籃球", date: "12/5", time: "16:30", venue: "籃球場 一", scoreA: 51, scoreB: 15, winner: "A" },
+  // 12/6 籃球 08:30：屏東大學 vs 臺東大學（編號 A），45：32，屏東大學勝。
+  { action: "result", sport: "籃球", date: "12/6", time: "08:30", venue: "籃球場 一", scoreA: 45, scoreB: 32, winner: "A" },
+  // 12/6 籃球 09:30：臺南大學 vs 清華大學（編號 B），46：41，臺南大學勝。
+  { action: "result", sport: "籃球", date: "12/6", time: "09:30", venue: "籃球場 一", scoreA: 46, scoreB: 41, winner: "A" },
 
+  
   
 // ===== 排球（比分為「局數」，例如 2 : 0）=====
 // 12/5 排球 08:00 室內場地一（女排・預賽）：1 暨南大學 0 : 2 2 彰師大，2 彰師大勝
@@ -215,5 +220,5 @@ window.LIVE_UPDATES = [
     女排: { champion: "", runnerUp: "", third: "" },
     男排: { champion: "", runnerUp: "", third: "" },
     羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
-  };
+  },
 ];
