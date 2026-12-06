@@ -106,6 +106,7 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "籃球", date: "12/6", time: "11:00", venue: "籃球場 一", scoreA: 42, scoreB: 29, winner: "A" },
   // 12/6 籃球 11:30 籃球場一（籃球・冠亞賽）：屏東 53 : 44 台南，屏東勝
   { action: "result", sport: "籃球", date: "12/6", time: "11:30", venue: "籃球場 一", scoreA: 53, scoreB: 44, winner: "A" },
+
   
   // ===== 排球（比分為「局數」，例如 2 : 0）=====
   // 12/5 排球 08:00 室內場地一（女排・預賽）：1 暨南大學 0 : 2 2 彰師大，2 彰師大勝
@@ -185,6 +186,9 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/6", time: "12:10", venue: "女排場地", scoreA: 0, scoreB: 2, winner: "B" },
   // 12/6 排球 12:00 男排場地一（男排・淘汰賽 M-R1）：台東 1 : 2 台灣師大，台灣師大勝
   { action: "result", sport: "排球", date: "12/6", time: "12:00", venue: "男排場地一", scoreA: 1, scoreB: 2, winner: "B" },
+  // 12/6 排球 13:10 女排場地（女排・四強賽 W-S2）：淡江 2 : 0 中教大，淡江勝，晉級冠亞賽
+  { action: "result", sport: "排球", date: "12/6", time: "13:10", venue: "女排場地", scoreA: 2, scoreB: 0, winner: "A" },
+
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
