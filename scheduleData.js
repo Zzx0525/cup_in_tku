@@ -66,12 +66,12 @@ const RAW_SCHEDULE_DATA = [
   { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "12:00", duration: 50, venue: "男排場地一", teamA: "台東大學", teamB: "臺北師大【M-R1】", type: "final" },
   { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "13:00", duration: 50, venue: "女排場地", teamA: "淡江大學", teamB: "北市大【W-S2】", type: "final" },
   { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "13:00", duration: 50, venue: "男排場地一", teamA: "北市大", teamB: "臺北教大【M-R2】", type: "final" },
-  { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "14:00", duration: 50, venue: "女排場地", teamA: "W-S1敗隊", teamB: "W-S2敗隊【季軍賽】", type: "final" },
-  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "14:00", duration: 50, venue: "男排場地一", teamA: "M-R1勝隊", teamB: "中教大【M-S1】", type: "final" },
-  { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "15:00", duration: 50, venue: "女排場地", teamA: "W-S1勝隊", teamB: "W-S2勝隊【冠軍賽】", type: "final" },
-  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "15:00", duration: 50, venue: "男排場地一", teamA: "臺南大學", teamB: "M-R2勝隊【M-S2】", type: "final" },
-  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "16:00", duration: 50, venue: "男排場地一", teamA: "M-S1敗隊", teamB: "M-S2敗隊【M-3】", type: "final" },
-  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "16:00", duration: 50, venue: "男排場地二", teamA: "M-S1勝隊", teamB: "M-S2勝隊【M-F】", type: "final" },
+  { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "14:00", duration: 50, venue: "女排場地", teamA: "淡江大學", teamB: "彰師大【季軍賽】", type: "final" },
+  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "14:00", duration: 50, venue: "男排場地一", teamA: "臺北師大", teamB: "中教大【M-S1】", type: "final" },
+  { sport: "排球", date: "12/6", stage: "女排・淘汰/決賽", time: "15:00", duration: 50, venue: "女排場地", teamA: "中正大學", teamB: "北市大【冠軍賽】", type: "final" },
+  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "15:00", duration: 50, venue: "男排場地一", teamA: "臺南大學", teamB: "北教大【M-S2】", type: "final" },
+  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "16:00", duration: 50, venue: "男排場地一", teamA: "M-S1敗隊", teamB: "M-S2敗隊【季軍賽】", type: "final" },
+  { sport: "排球", date: "12/6", stage: "男排・淘汰/決賽", time: "16:00", duration: 50, venue: "男排場地二", teamA: "M-S1勝隊", teamB: "M-S2勝隊【冠軍賽】", type: "final" },
 
   
   { sport: "羽球", date: "12/5", stage: "預賽", time: "08:00", duration: 70, venue: "羽球場 一", teamA: "北教大A", teamB: "東華教行", type: "prelim" },
