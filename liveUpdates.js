@@ -200,6 +200,10 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/6", time: "15:10", venue: "女排場地", scoreA: 2, scoreB: 0, winner: "A" },
   // 12/6 排球 15:00 男排場地一（男排・四強賽 M-S2）：臺南大學 2 : 1 北教大，臺南大學勝，晉級冠亞賽
   { action: "result", sport: "排球", date: "12/6", time: "15:00", venue: "男排場地一", scoreA: 2, scoreB: 1, winner: "A" },
+  // 12/6 排球 16:00 男排場地一（男排・季軍賽）：中教大 0 : 2 北教大，北教大勝
+  { action: "result", sport: "排球", date: "12/6", time: "16:00", venue: "男排場地一", scoreA: 0, scoreB: 2, winner: "B" },
+  // 12/6 排球 16:00 男排場地二（男排・冠亞賽）：台灣師大 2 : 0 臺南大學，台灣師大勝
+  { action: "result", sport: "排球", date: "12/6", time: "16:00", venue: "男排場地二", scoreA: 2, scoreB: 0, winner: "A" },
   
   // ===== 羽球 =====
   // 12/5 羽球 08:00 羽球場 一：北教大A 5 : 0 東華教行，北教大A勝
@@ -251,7 +255,7 @@ window.LIVE_UPDATES = [
   window.LIVE_PODIUM = {
     籃球: { champion: "屏東大學", runnerUp: "臺南大學", third: "臺東大學" },
     女排: { champion: "北市大", runnerUp: "中正大學", third: "淡江大學" },
-    男排: { champion: "", runnerUp: "", third: "" },
+    男排: { champion: "臺師大", runnerUp: "臺南大學", third: "北教大" },
     羽球: { champion: "臺南大學", runnerUp: "臺灣師範大學", third: "北市大" },
   }
 ];
