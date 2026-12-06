@@ -69,6 +69,8 @@ window.LIVE_UPDATES = [
   // 排球後續場次（原 11:00 起，兩個場地）再順延 40 分鐘（累計 60 分鐘）
   { action: "delay", sport: "排球", date: "12/5", from: "11:20", minutes: 40 },
 
+  //女排延誤
+  { action: "delay", sport: "排球", date: "12/6", from: "10:00", minutes: 10, stage: "女排", note: "女排自 W-Q3 起延後 10 分鐘" },
 
   // ===== 籃球 =====
   // 12/5 籃球 08:30 籃球場 一：屏東大學 73 : 47 淡江大學，屏東大學勝
@@ -161,8 +163,10 @@ window.LIVE_UPDATES = [
   { action: "result", sport: "排球", date: "12/6", time: "08:00", venue: "男排場地一", scoreA: 2, scoreB: 0, winner: "A" },
   // 12/6 排球 男排 09:00 清華大學 0：2 台東大學，台東勝
   { action: "result", sport: "排球", date: "12/6", time: "09:00", venue: "男排場地一", scoreA: 0, scoreB: 2, winner: "B" },
-
-
+  // 12/6 勝隊： 彰化師範大學 敗隊： 政治大學 賽事編號： W-Q1
+  { action: "result", sport: "排球", date: "12/6", time: "08:00", venue: "女排場地", scoreA: 2, scoreB: 1, winner: "A" },
+  // 12/6 賽事編號： W-Q2 賽程順序： 台南大學 vs 中正大學 勝隊： 中正大學
+  { action: "result", sport: "排球", date: "12/6", time: "09:00", venue: "女排場地", scoreA: 1, scoreB: 2, winner: "B" },
 
 
 
